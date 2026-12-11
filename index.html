@@ -1,0 +1,4726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniFix - الرئيسية والخدمات والحسابات (v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0e1015;
+      --bg-card: #161922;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d678;
+      --gold-border: rgba(212, 175, 55, 0.35);
+      --gold-glow: rgba(212, 175, 55, 0.18);
+      --text-main: #ffffff;
+      --text-muted: #a8b0c0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #07080b;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: radial-gradient(circle at 50% 15%, #1d212d 0%, var(--bg-dark) 58%);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 96px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+      overflow-x: hidden;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active-page {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* الشريط العلوي */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: rgba(22, 25, 34, 0.88);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 12px var(--gold-glow);
+      transition: all 0.22s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-primary);
+      transform: translateY(-1px);
+    }
+
+    .back-btn {
+      display: none;
+    }
+
+    .back-btn.visible {
+      display: inline-flex;
+    }
+
+    /* الشعار الإبداعي الحر بدون صندوق */
+    .logo-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .emblem-svg {
+      width: 122px;
+      height: 122px;
+      filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.35));
+      margin-bottom: 4px;
+    }
+
+    .emblem-svg.small-logo {
+      width: 92px;
+      height: 92px;
+    }
+
+    .brand-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #fff3b8 0%, #d4af37 55%, #9e7b18 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title.small-title {
+      font-size: 1.65rem;
+    }
+
+    .brand-title::before,
+    .brand-title::after {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary));
+      border-radius: 2px;
+    }
+
+    .brand-title::after {
+      background: linear-gradient(270deg, transparent, var(--gold-primary));
+    }
+
+    .brand-tagline-ar {
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .brand-tagline-en {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-muted);
+      font-size: 0.56rem;
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+    }
+
+    /* الصفحة الرئيسية */
+    .hero-section {
+      text-align: center;
+      padding: 4px 20px 20px;
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 160px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .welcome-box {
+      margin-top: 18px;
+      padding: 0 8px;
+    }
+
+    .welcome-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .welcome-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* التقييمات والملاحظات */
+    .reviews-section {
+      padding: 8px 20px 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .rating-summary {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rating-summary span.score {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .star-icon {
+      color: var(--gold-primary);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-card {
+      background: linear-gradient(145deg, #191d28 0%, #13161e 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+    .stars {
+      color: var(--gold-primary);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+
+    .service-badge {
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .review-text {
+      font-size: 0.84rem;
+      color: #d1d6e0;
+      line-height: 1.5;
+    }
+
+    /* صفحة الخدمات */
+    .subpage-header {
+      padding: 6px 20px 10px;
+      text-align: center;
+    }
+
+    .subpage-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .subpage-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 14px 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, #191d28 0%, #12151d 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    .service-card:hover,
+    .service-card.selected {
+      border-color: var(--gold-primary);
+      background: linear-gradient(145deg, #212636 0%, #161a24 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .service-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .service-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* صفحة الحسابات (B) */
+    .account-box {
+      padding: 4px 20px 24px;
+    }
+
+    .login-logo-box {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .form-card {
+      background: linear-gradient(145deg, #191d28 0%, #13161e 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .optional-tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold-primary);
+    }
+
+    /* رفع الصور الشخصية والمرفقات */
+    .avatar-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #0e1015;
+      border: 1px dashed var(--gold-border);
+    }
+
+    .avatar-preview {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      background: #171b26;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .file-input-styled {
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    /* اختيار المهن الفنية المتعدد */
+    .multi-professions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .profession-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .profession-option input[type="checkbox"] {
+      accent-color: var(--gold-primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* الشروط والأحكام */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 14px 0 16px;
+      font-size: 0.82rem;
+      color: #d1d6e0;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .terms-row input[type="checkbox"] {
+      accent-color: var(--gold-primary);
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    /* نسيت كلمة السر يمين - تسجيل حساب جديد يسار */
+    .login-links-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0 16px;
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-btn:hover {
+      color: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #f3d678, #c79e28);
+      color: #0e1015;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      display: none;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+    }
+
+    /* تبويبات placeholders للمراحل القادمة */
+    .placeholder-box {
+      margin: 20px 20px;
+      padding: 24px 18px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #191d28 0%, #13161e 100%);
+      border: 1px solid var(--gold-border);
+      text-align: center;
+    }
+
+    .placeholder-box h3 {
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .placeholder-box p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(19, 22, 31, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--gold-border);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 6px 12px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      padding: 4px 10px;
+      transition: 0.2s;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    .nav-item.active {
+      color: var(--gold-light);
+    }
+
+    .nav-item.active svg {
+      stroke: var(--gold-primary);
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.5));
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 28px;
+      height: 3px;
+      background: var(--gold-light);
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 2px 10px var(--gold-primary);
+    }
+      .media-actions-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .media-action-btn {
+      background: #171b26;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .media-action-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-primary);
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
+    .file-selection-info {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-word;
+    }
+
+      .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper .form-input {
+      padding-left: 42px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      left: 10px;
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .toggle-pass-btn:hover {
+      opacity: 1;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .field-error {
+      font-size: 0.75rem;
+      color: #ff7b7b;
+      margin-top: 4px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .form-input.invalid,
+    .form-textarea.invalid {
+      border-color: #ff5c5c !important;
+    }
+
+    .form-input.valid {
+      border-color: #4cd97b !important;
+    }
+
+    .rules-box {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .rules-box strong {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .rules-box ul {
+      padding-right: 16px;
+    }
+
+      .orders-wrapper {
+      padding: 8px 20px 24px;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .order-card {
+      background: linear-gradient(145deg, #191d28 0%, #13161e 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .order-id {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .order-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+    }
+
+    .status-pending {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-border);
+    }
+
+    .status-progress {
+      color: #7cc4ff;
+      background: rgba(124, 196, 255, 0.12);
+      border-color: rgba(124, 196, 255, 0.35);
+    }
+
+    .status-done {
+      color: #6ce59b;
+      background: rgba(108, 229, 155, 0.12);
+      border-color: rgba(108, 229, 155, 0.35);
+    }
+
+    .order-service-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .order-details-box {
+      background: rgba(14, 16, 21, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: #dce1ec;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .order-details-box div {
+      margin-bottom: 3px;
+    }
+
+    .order-details-box div:last-child {
+      margin-bottom: 0;
+    }
+
+    .order-details-box strong {
+      color: var(--gold-light);
+    }
+
+.assigned-tech-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0e1015;
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .assigned-tech-box:hover {
+      border-color: var(--gold-primary);
+      background: #141822;
+    }
+
+    .tech-main-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tech-profile-hint {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      padding: 4px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .order-card-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .order-delete-btn {
+      background: rgba(255, 92, 92, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.4);
+      color: #ff8b8b;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .order-delete-btn:hover {
+      background: rgba(255, 92, 92, 0.2);
+      border-color: #ff6b6b;
+    }
+
+    /* نافذة تفاصيل ملف الفني وتقييمه */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 9, 0.85);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .tech-modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(145deg, #191d28 0%, #11141c 100%);
+      border: 1px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #0e1015;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tech-modal-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .tech-modal-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .tech-modal-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tech-modal-spec {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .tech-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tech-stat-box {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .tech-stat-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .tech-stat-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .tech-bio-box {
+      background: rgba(14, 16, 21, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #dce1ec;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .star-rating-picker {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .star-pick-btn {
+      background: none;
+      border: none;
+      font-size: 1.65rem;
+      color: #4b5263;
+      cursor: pointer;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .star-pick-btn.active {
+      color: var(--gold-primary);
+      transform: scale(1.1);
+    }
+
+    .tech-reviews-history {
+      margin-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 10px;
+    }
+
+    .tech-reviews-history h5 {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .mini-review-item {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: #d1d6e0;
+    }
+
+    .tech-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      background: #191d28;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .tech-avatar svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tech-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tech-role-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tech-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tech-specialty {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+    }
+
+    .role-badge {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 5px 11px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .role-badge.visible {
+      display: inline-flex;
+    }
+
+    .client-profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #0e1015;
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .client-profile-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      background: #191d28;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .client-quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .secondary-pill-action {
+      background: #171b26;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-pill-action:hover {
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+
+    .tech-badge-style {
+      background: rgba(124, 196, 255, 0.14);
+      border: 1px solid rgba(124, 196, 255, 0.5);
+      color: #7cc4ff;
+    }
+
+    .tech-job-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tech-action-btn {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tech-action-btn:hover {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: var(--gold-primary);
+    }
+
+    .tech-action-btn.done-btn {
+      background: rgba(108, 229, 155, 0.14);
+      border-color: rgba(108, 229, 155, 0.45);
+      color: #6ce59b;
+    }
+
+
+    .demo-accounts-box {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .demo-accounts-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .demo-account-item {
+      background: #141822;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: #dce1ec;
+      line-height: 1.55;
+    }
+
+    .demo-account-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .demo-cred-code {
+      color: var(--gold-light);
+      font-weight: 700;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .demo-mini-btn {
+      margin-top: 6px;
+      width: 100%;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .demo-mini-btn:hover {
+      background: rgba(212, 175, 55, 0.28);
+      border-color: var(--gold-primary);
+    }
+
+
+    .booking-section-divider {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin: 12px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .date-dropdowns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .booking-photos-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .booking-photo-thumb {
+      width: 66px;
+      height: 66px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold-border);
+    }
+
+
+    .tech-dashboard-card {
+      background: linear-gradient(145deg, #191d28 0%, #13161e 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .tech-center-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tech-center-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-primary);
+      background: #0e1015;
+      overflow: hidden;
+      box-shadow: 0 0 18px var(--gold-glow);
+      margin-bottom: 10px;
+    }
+
+    .tech-center-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .tech-center-stars {
+      color: var(--gold-primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .tech-tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tech-task-stat {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .tech-task-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .tech-task-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tech-section-block {
+      background: rgba(14, 16, 21, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: right;
+    }
+
+    .tech-section-heading {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .tech-skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-skill-chip {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .tech-comment-row {
+      background: #141822;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.79rem;
+      color: #dce1ec;
+    }
+
+    .tech-comment-row:last-child {
+      margin-bottom: 0;
+    }
+
+
+    .add-review-btn {
+      background: linear-gradient(135deg, #f3d678, #c79e28);
+      color: #0e1015;
+      border: none;
+      border-radius: 50px;
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 12px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .add-review-btn.visible {
+      display: inline-flex;
+    }
+
+    .add-review-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .saved-accounts-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(14, 16, 21, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 12px;
+      line-height: 1.55;
+    }
+
+
+    .admin-badge-style {
+      background: rgba(243, 214, 120, 0.18);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .admin-dashboard-card {
+      background: linear-gradient(145deg, #1b1f2c 0%, #12151d 100%);
+      border: 1px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 18px 15px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .admin-header-box {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .admin-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .admin-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .admin-stat-box {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .admin-stat-num {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .admin-stat-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .admin-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab-btn {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-tab-btn.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .admin-item-card {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .admin-item-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .admin-pill-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .admin-pill-status.approved {
+      color: #6ce59b;
+      border-color: rgba(108, 229, 155, 0.45);
+      background: rgba(108, 229, 155, 0.12);
+    }
+
+    .admin-pill-status.suspended {
+      color: #ff8b8b;
+      border-color: rgba(255, 107, 107, 0.45);
+      background: rgba(255, 107, 107, 0.12);
+    }
+
+    .admin-item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .admin-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .admin-mini-btn {
+      background: #171b26;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-mini-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-primary);
+    }
+
+    .admin-mini-btn.danger {
+      color: #ff9494;
+      border-color: rgba(255, 107, 107, 0.45);
+      background: rgba(255, 92, 92, 0.1);
+    }
+
+    .admin-service-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+
+    .admin-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .admin-service-count-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      padding: 2px 8px;
+      border-radius: 14px;
+      margin-right: 6px;
+    }
+
+    .admin-add-service-box {
+      background: rgba(14, 16, 21, 0.85);
+      border: 1px solid var(--gold-primary);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .admin-add-service-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .admin-add-service-row .form-input {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+
+    .admin-assign-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .admin-assign-select {
+      flex: 1;
+      background: #0e1015;
+      border: 1px solid var(--gold-border);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+    }
+
+
+    .admin-sort-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      background: rgba(14, 16, 21, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .admin-sort-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .admin-sort-select {
+      flex: 1;
+      background: #0e1015;
+      border: 1px solid var(--gold-border);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+    }
+
+  
+    .admin-clickable-name {
+      cursor: pointer;
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: rgba(212, 175, 55, 0.55);
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+    .admin-clickable-name:hover {
+      color: var(--gold-light);
+    }
+    .admin-msg-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .admin-msg-bubble {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #dce1ec;
+      line-height: 1.5;
+    }
+    .admin-msg-meta {
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+  
+    .admin-approved-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #6ce59b;
+      background: rgba(108, 229, 155, 0.14);
+      border: 1px solid rgba(108, 229, 155, 0.45);
+      padding: 2px 8px;
+      border-radius: 14px;
+      margin-right: 4px;
+    }
+    .client-chat-btn {
+      background: linear-gradient(135deg, #f3d678, #c79e28);
+      color: #0e1015;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease;
+    }
+    .client-chat-btn:hover {
+      transform: translateY(-1px);
+    }
+    .chat-box-messages {
+      background: #0e1015;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chat-msg-row {
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      max-width: 85%;
+    }
+    .chat-msg-row.from-client {
+      align-self: flex-start;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #fff;
+    }
+    .chat-msg-row.from-tech {
+      align-self: flex-end;
+      background: #1a1f2d;
+      border: 1px solid rgba(124, 196, 255, 0.35);
+      color: #dce1ec;
+    }
+    .chat-msg-meta {
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chat-input-row .form-input {
+      flex: 1;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- الشريط العلوي: زر اللغة على اليمين + زر تسجيل الدخول (في الرئيسية) أو زر رجوع -->
+    <header class="top-header">
+      <button class="pill-btn" id="langBtn" type="button" onclick="toggleLangLabel()">
+        <span>🌐</span>
+        <span id="langText">عربي / EN</span>
+      </button>
+
+      <div class="header-left-group">
+        <span id="clientModeBadge" class="role-badge">👤 حساب عميل</span>
+        <span id="techModeBadge" class="role-badge tech-badge-style">🛠️ حساب فني</span>
+        <span id="adminModeBadge" class="role-badge admin-badge-style">🛡️ مدير النظام</span>
+        <button class="pill-btn" id="topLoginBtn" type="button" onclick="openPage('account', 'login')">
+          <span>🔑</span>
+          <span>تسجيل الدخول</span>
+        </button>
+        <button class="pill-btn back-btn" id="backBtn" type="button" onclick="goBack()">
+          <span>←</span>
+          <span>رجوع</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- قالب الشعار -->
+    <template id="logoTemplate">
+      <div class="logo-wrapper">
+        <svg class="emblem-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b8"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#9e7b18"/>
+            </linearGradient>
+          </defs>
+          <polygon points="100,12 114,45 148,32 135,66 168,80 135,94 148,128 114,115 100,148 86,115 52,128 65,94 32,80 65,66 52,32 86,45" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.85"/>
+          <circle cx="100" cy="80" r="44" fill="#12151d" stroke="url(#goldGrad)" stroke-width="3.5"/>
+          <rect x="76" y="54" width="12" height="32" fill="none" stroke="url(#goldGrad)" stroke-width="2.2"/>
+          <rect x="91" y="45" width="15" height="41" fill="none" stroke="url(#goldGrad)" stroke-width="2.2"/>
+          <line x1="95" y1="53" x2="102" y2="53" stroke="url(#goldGrad)" stroke-width="2"/>
+          <line x1="95" y1="60" x2="102" y2="60" stroke="url(#goldGrad)" stroke-width="2"/>
+          <path d="M85,95 L85,112 M100,92 L100,116 M115,95 L115,112" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="85" cy="112" r="2.5" fill="url(#goldGrad)"/>
+          <circle cx="100" cy="116" r="2.5" fill="url(#goldGrad)"/>
+          <circle cx="115" cy="112" r="2.5" fill="url(#goldGrad)"/>
+          <path d="M62,108 L118,64 C122,56 132,55 137,61 L128,69 L132,75 L141,67 C145,74 140,83 131,84 L72,118 Z" fill="#12151d" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-title">OmniFix</div>
+        <div class="brand-tagline-ar">الصيانة • الإلكترونيات • البناء</div>
+        <div class="brand-tagline-en">MAINTENANCE • ELECTRONICS • CONSTRUCTION</div>
+      </div>
+    </template>
+
+    <!-- 1. الصفحة الرئيسية (A1) -->
+    <main id="page-home" class="page-view active-page">
+      <section class="hero-section">
+        <div id="homeLogoMount"></div>
+        <div class="welcome-box">
+          <h1 class="welcome-title">أهلاً بك في OmniFix</h1>
+          <p class="welcome-subtitle">منصتك الموثوقة لربطك بأمهر فنيّي الصيانة بكل سهولة وأمان</p>
+        </div>
+      </section>
+
+      <section class="reviews-section">
+        <div class="section-header">
+          <h2 class="section-title">آراء وتقييمات العملاء</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="addReviewHomeBtn" type="button" class="add-review-btn" onclick="openAddReviewModal()">
+              <span>✍️</span>
+              <span>إضافة تعليق</span>
+            </button>
+            <div class="rating-summary" id="homeRatingSummary">
+              <span class="score">4.9</span>
+              <span class="star-icon">★</span>
+              <span>(أكثر من 1200 تقييم)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-list" id="homeReviewsList">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer-info">
+                <span class="reviewer-name">أحمد عبد الله</span>
+                <span class="stars">★★★★★</span>
+              </div>
+              <span class="service-badge">صيانة تكييف</span>
+            </div>
+            <p class="review-text">خدمة ممتازة وسريعة جداً، الفني وصل في الموعد وحل المشكلة باحترافية.</p>
+          </div>
+
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer-info">
+                <span class="reviewer-name">سارة محمد</span>
+                <span class="stars">★★★★★</span>
+              </div>
+              <span class="service-badge">أعمال سباكة</span>
+            </div>
+            <p class="review-text">تعامل راقي جداً، التزام بالدقة والأسعار واضحة من البداية. أنصح بهم!</p>
+          </div>
+
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer-info">
+                <span class="reviewer-name">محمد عثمان</span>
+                <span class="stars">★★★★★</span>
+              </div>
+              <span class="service-badge">أجهزة منزلية</span>
+            </div>
+            <p class="review-text">تجربة رائعة وأمانة في العمل. المنصة سهلت علي الكثير.</p>
+          </div>
+        </div>
+      </section>
+      <!-- نافذة إضافة تعليق جديد للعميل في الصفحة الرئيسية -->
+      <div id="addHomeReviewModal" class="modal-overlay" onclick="closeAddReviewModalOnBackdrop(event)">
+        <div class="tech-modal-card">
+          <button type="button" class="modal-close-btn" aria-label="إغلاق" onclick="closeAddReviewModal()">✕</button>
+          <div class="subpage-header" style="padding:0 0 10px;">
+            <h3 class="subpage-title" style="font-size:1.1rem;">إضافة تعليق في الصفحة الرئيسية</h3>
+            <p class="subpage-desc">شارك تجربتك مع خدمات OmniFix</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">الخدمة</label>
+            <select id="homeReviewService" class="form-select">
+              <option value="كهرباء">كهرباء</option>
+              <option value="سباكة">سباكة</option>
+              <option value="نجارة">نجارة</option>
+              <option value="تكييف">تكييف</option>
+              <option value="دهان">دهان</option>
+              <option value="أجهزة منزلية">أجهزة منزلية</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="text-align:center;">التقييم بالنجوم</label>
+            <div class="star-rating-picker" id="homeStarPickerRow">
+              <button type="button" class="star-pick-btn active" onclick="setHomeStarRating(1)">★</button>
+              <button type="button" class="star-pick-btn active" onclick="setHomeStarRating(2)">★</button>
+              <button type="button" class="star-pick-btn active" onclick="setHomeStarRating(3)">★</button>
+              <button type="button" class="star-pick-btn active" onclick="setHomeStarRating(4)">★</button>
+              <button type="button" class="star-pick-btn active" onclick="setHomeStarRating(5)">★</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">نص التعليق</label>
+            <textarea id="homeReviewText" class="form-textarea" placeholder="اكتب تعليقك حول جودة الخدمة وسرعة الاستجابة..."></textarea>
+          </div>
+
+          <button type="button" class="submit-btn" onclick="submitHomeReview()">نشر التعليق</button>
+          <div id="homeReviewStatus" class="status-msg"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. صفحة الخدمات -->
+    <section id="page-services" class="page-view">
+      <div class="subpage-header">
+        <h2 class="subpage-title">الخدمات المتاحة</h2>
+        <p class="subpage-desc">اختر الخدمة المطلوبة للمتابعة</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card" onclick="handleServiceClick('كهرباء')">
+          <span class="service-icon">⚡</span>
+          <div class="service-name">كهرباء</div>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('سباكة')">
+          <span class="service-icon">🔧</span>
+          <div class="service-name">سباكة</div>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('نجارة')">
+          <span class="service-icon">🪚</span>
+          <div class="service-name">نجارة</div>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('تكييف')">
+          <span class="service-icon">❄️</span>
+          <div class="service-name">تكييف</div>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('دهان')">
+          <span class="service-icon">🎨</span>
+          <div class="service-name">دهان</div>
+        </div>
+
+        <div class="service-card" onclick="handleServiceClick('أجهزة منزلية')">
+          <span class="service-icon">🏠</span>
+          <div class="service-name">أجهزة منزلية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. صفحة الحسابات: تسجيل الدخول + إنشاء حساب جديد (B) -->
+    <section id="page-account" class="page-view">
+      <div class="account-box">
+
+        <!-- واجهة لوحة تحكم مدير النظام بعد الدخول -->
+        <div id="adminLoggedInView" style="display: none;">
+          <div id="adminDashboardMount"></div>
+        </div>
+
+        <!-- واجهة حساب الفني بعد الدخول -->
+        <div id="techLoggedInView" style="display: none;">
+          <div id="techProfileDashboardMount"></div>
+        </div>
+
+        <!-- واجهة حساب العميل بعد الدخول -->
+        <div id="clientLoggedInView" style="display: none;">
+          <div class="form-card">
+            <div class="client-profile-banner">
+              <div class="client-profile-avatar">👤</div>
+              <div>
+                <div id="clientSessionName" style="font-size:0.98rem; font-weight:800; color:#fff;">عميل OmniFix</div>
+                <div id="clientSessionEmail" style="font-size:0.78rem; color:var(--gold-light);">client@omnifix.app</div>
+                <div id="clientSessionCity" style="font-size:0.75rem; color:var(--text-muted);">رفاعة</div>
+              </div>
+            </div>
+
+            <div class="status-msg" style="display:block; margin-top:0;">
+              أنت مسجّل كـ <strong>عميل</strong>: يمكنك تصفح الخدمات وطلب فني، متابعة طلباتك وحالتها، حذف الطلبات، وفتح ملف الفني لتقييمه والتعليق عليه.
+            </div>
+
+            <div class="client-quick-actions">
+              <button type="button" class="secondary-pill-action" onclick="openPage('services')">🛠️ طلب خدمة جديدة</button>
+              <button type="button" class="secondary-pill-action" onclick="openPage('orders')">📋 طلباتي وحالتها</button>
+            </div>
+
+            <button type="button" class="submit-btn" style="margin-top:14px; background:rgba(255,92,92,0.16); color:#ff9898; border:1px solid rgba(255,107,107,0.45);" onclick="logoutClient()">تسجيل خروج العميل</button>
+          </div>
+        </div>
+
+        <!-- واجهة تسجيل الدخول -->
+        <div id="loginView">
+          <div class="login-logo-box" id="loginLogoMount"></div>
+
+          <div class="form-card">
+            <div id="selectedServiceNotice" class="status-msg" style="margin-top: 0; margin-bottom: 12px;"></div>
+
+            <div class="form-group">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input id="loginEmail" type="email" class="form-input" placeholder="example@mail.com" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">كلمة المرور</label>
+              <div class="password-wrapper">
+                <input id="loginPassword" type="password" class="form-input" placeholder="••••••••" />
+                <button type="button" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور" onclick="togglePassword('loginPassword', this)">👁️</button>
+              </div>
+            </div>
+
+            <!-- نسيت كلمة السر على اليمين - تسجيل حساب جديد على اليسار -->
+            <div class="login-links-row">
+              <button type="button" class="link-btn" onclick="handleForgotPassword()">نسيت كلمة السر</button>
+              <button type="button" class="link-btn" onclick="openNewAccountView()">تسجيل حساب جديد</button>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="handleLoginSubmit()">تسجيل دخول</button>
+
+            <div id="loginStatusBox" class="status-msg"></div>
+
+            <div class="saved-accounts-note">
+              <strong>💾 حفظ الحسابات وحساب المدير المعدّ مسبقاً:</strong><br/>
+              • بريد المدير المعدّ مسبقاً: <span class="demo-cred-code">admin@gmail.com</span><br/>
+              • كلمة مرور المدير: <span class="demo-cred-code">Admin@123</span><br/>
+              أو اضغط على <strong>تسجيل حساب جديد</strong> لإنشاء حساب <strong>عميل</strong> أو <strong>فني</strong> وحفظه تلقائياً.
+            </div>
+          </div>
+        </div>
+
+        <!-- واجهة تسجيل حساب جديد: قائمة منسدلة (فني أم عميل) + استمارة حسب الاختيار -->
+        <div id="registerView" style="display: none;">
+          <div class="subpage-header" style="padding-top: 0; margin-bottom: 12px;">
+            <h2 class="subpage-title">تسجيل حساب جديد</h2>
+            <p class="subpage-desc">اختر نوع الحساب من القائمة المنسدلة</p>
+          </div>
+
+          <div class="form-card">
+            <div class="form-group">
+              <label class="form-label">نوع الحساب (فني أم عميل)</label>
+              <select id="accountTypeSelect" class="form-select" onchange="handleAccountTypeChange()">
+                <option value="">-- اختر فني أم عميل --</option>
+                <option value="client">عميل</option>
+                <option value="technician">فني</option>
+              </select>
+            </div>
+
+            <!-- استمارة تسجيل العميل -->
+            <div id="clientFormSection" style="display: none;">
+              <div class="avatar-upload-box">
+                <div class="avatar-preview" id="clientAvatarPreview">👤</div>
+                <label class="form-label" style="margin-bottom: 6px;">صورة شخصية للعميل (من المعرض أو الكاميرا)</label>
+                <div class="media-actions-row">
+                  <label class="media-action-btn">
+                    <span>🖼️ اختيار صورة</span>
+                    <input type="file" accept="image/*" class="hidden-file-input" onchange="handleImageSelection(event, 'clientAvatarPreview', 'clientAvatarStatus')" />
+                  </label>
+                  <label class="media-action-btn">
+                    <span>📷 تصوير بالكاميرا</span>
+                    <input type="file" accept="image/*" capture="user" class="hidden-file-input" onchange="handleImageSelection(event, 'clientAvatarPreview', 'clientAvatarStatus')" />
+                  </label>
+                </div>
+                <div id="clientAvatarStatus" class="file-selection-info">لم يتم اختيار صورة بعد</div>
+              </div>
+
+              <div class="rules-box">
+                <strong>أحكام وقواعد البيانات وكلمة المرور:</strong>
+                <ul>
+                  <li>الاسم رباعي (4 مقاطع) بحروف عربية أو إنجليزية فقط وبدون أرقام أو رموز.</li>
+                  <li>كلمة المرور لا تقل عن 8 خانات وتحتوي على حرف كبير، حرف صغير، ورقم واحد على الأقل.</li>
+                </ul>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الاسم رباعي</label>
+                <input id="clientFullName" type="text" class="form-input" placeholder="الاسم الأول الثاني الثالث الرابع" oninput="validateQuadName(this, 'clientNameErr')" />
+                <div id="clientNameErr" class="field-error">يجب إدخال الاسم رباعياً (4 أسماء) بحروف فقط وبدون أرقام أو رموز.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input id="clientEmail" type="email" class="form-input" placeholder="client@mail.com" oninput="validateEmailField(this, 'clientEmailErr')" />
+                <div id="clientEmailErr" class="field-error">يرجى إدخال صيغة بريد إلكتروني صحيحة.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                <div class="password-wrapper">
+                  <input id="clientPassword" type="password" class="form-input" placeholder="8 خانات فأكثر (حرف كبير وصغير ورقم)" oninput="validatePasswordField(this, 'clientPassErr'); validateConfirmPassword('clientPassword', 'clientConfirmPassword', 'clientConfirmErr')" />
+                  <button type="button" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور" onclick="togglePassword('clientPassword', this)">👁️</button>
+                </div>
+                <div id="clientPassErr" class="field-error">كلمة المرور يجب أن تكون 8 خانات على الأقل وتحتوي على حرف كبير وحرف صغير ورقم.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">تأكيد كلمة المرور</label>
+                <div class="password-wrapper">
+                  <input id="clientConfirmPassword" type="password" class="form-input" placeholder="أعد كتابة كلمة المرور" oninput="validateConfirmPassword('clientPassword', 'clientConfirmPassword', 'clientConfirmErr')" />
+                  <button type="button" class="toggle-pass-btn" aria-label="إظهار أو إخفاء تأكيد كلمة المرور" onclick="togglePassword('clientConfirmPassword', this)">👁️</button>
+                </div>
+                <div id="clientConfirmErr" class="field-error">كلمتا المرور غير متطابقتين.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">العنوان — المدينة</label>
+                <input id="clientCity" type="text" class="form-input" placeholder="اكتب اسم المدينة" oninput="validateCityField(this, 'clientCityErr')" />
+                <div id="clientCityErr" class="field-error">يرجى كتابة اسم المدينة بحروف صحيحة (حرفان على الأقل).</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">تفاصيل إضافية للعنوان <span class="optional-tag">(اختياري)</span></label>
+                <textarea class="form-textarea" placeholder="الحي، الشارع، معلم قريب أو وصف للموقع..."></textarea>
+              </div>
+
+              <label class="terms-row">
+                <input type="checkbox" id="clientTerms" />
+                <span>الموافقة على الشروط والأحكام</span>
+              </label>
+
+              <button type="button" class="submit-btn" onclick="submitRegistration('client')">إنشاء الحساب</button>
+            </div>
+
+            <!-- استمارة تسجيل الفني -->
+            <div id="technicianFormSection" style="display: none;">
+              <div class="avatar-upload-box">
+                <div class="avatar-preview" id="techAvatarPreview">🛠️</div>
+                <label class="form-label" style="margin-bottom: 6px;">صورة شخصية للفني (من المعرض أو الكاميرا)</label>
+                <div class="media-actions-row">
+                  <label class="media-action-btn">
+                    <span>🖼️ اختيار صورة</span>
+                    <input type="file" accept="image/*" class="hidden-file-input" onchange="handleImageSelection(event, 'techAvatarPreview', 'techAvatarStatus')" />
+                  </label>
+                  <label class="media-action-btn">
+                    <span>📷 تصوير بالكاميرا</span>
+                    <input type="file" accept="image/*" capture="user" class="hidden-file-input" onchange="handleImageSelection(event, 'techAvatarPreview', 'techAvatarStatus')" />
+                  </label>
+                </div>
+                <div id="techAvatarStatus" class="file-selection-info">لم يتم اختيار صورة بعد</div>
+              </div>
+
+              <div class="rules-box">
+                <strong>أحكام وقواعد البيانات وكلمة المرور:</strong>
+                <ul>
+                  <li>الاسم رباعي (4 مقاطع) بحروف عربية أو إنجليزية فقط وبدون أرقام أو رموز.</li>
+                  <li>كلمة المرور لا تقل عن 8 خانات وتحتوي على حرف كبير، حرف صغير، ورقم واحد على الأقل.</li>
+                </ul>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الاسم رباعي</label>
+                <input id="techFullName" type="text" class="form-input" placeholder="الاسم الأول الثاني الثالث الرابع" oninput="validateQuadName(this, 'techNameErr')" />
+                <div id="techNameErr" class="field-error">يجب إدخال الاسم رباعياً (4 أسماء) بحروف فقط وبدون أرقام أو رموز.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input id="techEmail" type="email" class="form-input" placeholder="tech@mail.com" oninput="validateEmailField(this, 'techEmailErr')" />
+                <div id="techEmailErr" class="field-error">يرجى إدخال صيغة بريد إلكتروني صحيحة.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                <div class="password-wrapper">
+                  <input id="techPassword" type="password" class="form-input" placeholder="8 خانات فأكثر (حرف كبير وصغير ورقم)" oninput="validatePasswordField(this, 'techPassErr'); validateConfirmPassword('techPassword', 'techConfirmPassword', 'techConfirmErr')" />
+                  <button type="button" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور" onclick="togglePassword('techPassword', this)">👁️</button>
+                </div>
+                <div id="techPassErr" class="field-error">كلمة المرور يجب أن تكون 8 خانات على الأقل وتحتوي على حرف كبير وحرف صغير ورقم.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">تأكيد كلمة المرور</label>
+                <div class="password-wrapper">
+                  <input id="techConfirmPassword" type="password" class="form-input" placeholder="أعد كتابة كلمة المرور" oninput="validateConfirmPassword('techPassword', 'techConfirmPassword', 'techConfirmErr')" />
+                  <button type="button" class="toggle-pass-btn" aria-label="إظهار أو إخفاء تأكيد كلمة المرور" onclick="togglePassword('techConfirmPassword', this)">👁️</button>
+                </div>
+                <div id="techConfirmErr" class="field-error">كلمتا المرور غير متطابقتين.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">اختيار المهن الفنية <span class="optional-tag">(اختيار متعدد - يسمح بأكثر من مهنة)</span></label>
+                <div class="multi-professions-grid">
+                  <label class="profession-option"><input type="checkbox" value="كهرباء" /><span>كهرباء</span></label>
+                  <label class="profession-option"><input type="checkbox" value="سباكة" /><span>سباكة</span></label>
+                  <label class="profession-option"><input type="checkbox" value="نجارة" /><span>نجارة</span></label>
+                  <label class="profession-option"><input type="checkbox" value="تكييف" /><span>تكييف</span></label>
+                  <label class="profession-option"><input type="checkbox" value="دهان" /><span>دهان</span></label>
+                  <label class="profession-option"><input type="checkbox" value="أجهزة منزلية" /><span>أجهزة منزلية</span></label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">سنوات الخبرة</label>
+                <input id="techExpYears" type="number" min="0" max="60" class="form-input" placeholder="مثال: 5" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">منطقة العمل</label>
+                <input id="techWorkArea" type="text" class="form-input" placeholder="المدينة أو الأحياء التي تغطيها" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">المهارات <span class="optional-tag">(اختياري — افصل بين كل مهارة بفاصلة أو سطر جديد)</span></label>
+                <textarea id="techSkillsInput" class="form-textarea" style="min-height:62px;" placeholder="مثال: صيانة مكيفات سبليت، فحص تسرب الفريون، تمديدات كهرباء"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">نبذة تعريفية <span class="optional-tag">(اختياري)</span></label>
+                <textarea id="techBio" class="form-textarea" placeholder="اكتب نبذة مختصرة عن خبراتك الفنية..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">الشهادات <span class="optional-tag">(اختياري — ملف أو صورة أو تصوير)</span></label>
+                <div class="media-actions-row">
+                  <label class="media-action-btn">
+                    <span>📎 اختيار ملف / صورة</span>
+                    <input type="file" accept="image/*,.pdf" multiple class="hidden-file-input" onchange="handleMultiFilesSelection(event, 'certsStatus')" />
+                  </label>
+                  <label class="media-action-btn">
+                    <span>📷 تصوير شهادة</span>
+                    <input type="file" accept="image/*" capture="environment" class="hidden-file-input" onchange="handleMultiFilesSelection(event, 'certsStatus')" />
+                  </label>
+                </div>
+                <div id="certsStatus" class="file-selection-info">لم يتم إرفاق شهادات</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">صورة لإثبات الهوية <span class="optional-tag">(اختياري — من المعرض أو تصوير مباشر)</span></label>
+                <div class="media-actions-row">
+                  <label class="media-action-btn">
+                    <span>🪪 اختيار صورة الهوية</span>
+                    <input type="file" accept="image/*" class="hidden-file-input" onchange="handleIdSelection(event, 'idStatus')" />
+                  </label>
+                  <label class="media-action-btn">
+                    <span>📷 تصوير الهوية</span>
+                    <input type="file" accept="image/*" capture="environment" class="hidden-file-input" onchange="handleIdSelection(event, 'idStatus')" />
+                  </label>
+                </div>
+                <div id="idStatus" class="file-selection-info">لم يتم رفع صورة الهوية بعد</div>
+              </div>
+
+              <label class="terms-row">
+                <input type="checkbox" id="techTerms" />
+                <span>الموافقة على الشروط والأحكام</span>
+              </label>
+
+              <button type="button" class="submit-btn" onclick="submitRegistration('technician')">إنشاء الحساب</button>
+            </div>
+
+            <div id="registerStatusBox" class="status-msg"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. تبويبات إضافية للمراحل القادمة -->
+    <section id="page-emergency" class="page-view">
+      <div class="placeholder-box">
+        <h3>طوارئ الصيانة</h3>
+        <p>هذا التبويب مهيأ للخطوات القادمة بعد اعتماد A1 وB.</p>
+      </div>
+    </section>
+
+    <section id="page-orders" class="page-view">
+      <div class="orders-wrapper">
+        <div class="subpage-header" style="padding: 0 0 12px;">
+          <h2 class="subpage-title">طلباتي</h2>
+          <p class="subpage-desc">تفاصيل طلباتك وحالة التنفيذ وبيانات الفني القادم</p>
+        </div>
+
+        <div id="ordersListContainer" class="orders-list"></div>
+      </div>
+
+      <!-- نافذة ملف الفني وتقييمه وكتابة تعليق له -->
+      <div id="techProfileModal" class="modal-overlay" onclick="closeTechModalOnBackdrop(event)">
+        <div class="tech-modal-card">
+          <button type="button" class="modal-close-btn" aria-label="إغلاق" onclick="closeTechModal()">✕</button>
+          <div id="techModalBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نافذة إرسال طلب خدمة للعميل عند اختيار خدمة -->
+    <div id="clientBookServiceModal" class="modal-overlay" onclick="closeBookModalOnBackdrop(event)">
+      <div class="tech-modal-card">
+        <button type="button" class="modal-close-btn" aria-label="إغلاق" onclick="closeBookModal()">✕</button>
+        <div class="subpage-header" style="padding:0 0 10px;">
+          <h3 id="bookModalTitle" class="subpage-title" style="font-size:1.12rem;">طلب خدمة</h3>
+          <p class="subpage-desc">أدخل موقعك المفصل، موعد وصول الفني، التفاصيل، والصور</p>
+        </div>
+
+        <div class="booking-section-divider">1. موقع العميل المفصل</div>
+
+        <div class="form-group">
+          <label class="form-label">المدينة</label>
+          <input id="bookCityInput" type="text" class="form-input" placeholder="مثال: رفاعة" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">القرية <span class="optional-tag">(اختياري)</span></label>
+          <input id="bookVillageInput" type="text" class="form-input" placeholder="اكتب اسم القرية إن وجدت (اختياري)" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">الحي</label>
+          <input id="bookDistrictInput" type="text" class="form-input" placeholder="مثال: الحي الشمالي أو السوق" />
+        </div>
+
+        <div class="booking-section-divider">2. موعد وصول الفني (اليوم • الشهر • السنة)</div>
+
+        <div class="form-group">
+          <div class="date-dropdowns-grid">
+            <div>
+              <label class="form-label" style="font-size:0.76rem;">اليوم</label>
+              <select id="bookDaySelect" class="form-select"></select>
+            </div>
+            <div>
+              <label class="form-label" style="font-size:0.76rem;">الشهر</label>
+              <select id="bookMonthSelect" class="form-select"></select>
+            </div>
+            <div>
+              <label class="form-label" style="font-size:0.76rem;">السنة</label>
+              <select id="bookYearSelect" class="form-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">حالة الضرورة</label>
+          <select id="bookUrgencySelect" class="form-select">
+            <option value="عادي">عادي</option>
+            <option value="متوسط">متوسط</option>
+            <option value="طارئ جداً">طارئ جداً</option>
+          </select>
+        </div>
+
+        <div class="booking-section-divider">3. التفاصيل والصور</div>
+
+        <div class="form-group">
+          <label class="form-label">تفاصيل الطلب والمشكلة <span class="optional-tag">(اختياري)</span></label>
+          <textarea id="bookNotesInput" class="form-textarea" placeholder="اكتب وصفاً للمشكلة إن أحببت (اختياري)..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">رفع صور <span class="optional-tag">(اختياري — من المعرض أو الكاميرا)</span></label>
+          <div class="media-actions-row">
+            <label class="media-action-btn">
+              <span>🖼️ اختيار صور</span>
+              <input id="bookPhotosGallery" type="file" accept="image/*" multiple class="hidden-file-input" onchange="handleBookingPhotosSelection(event)" />
+            </label>
+            <label class="media-action-btn">
+              <span>📷 تصوير بالكاميرا</span>
+              <input id="bookPhotosCamera" type="file" accept="image/*" capture="environment" class="hidden-file-input" onchange="handleBookingPhotosSelection(event)" />
+            </label>
+          </div>
+          <div id="bookPhotosStatus" class="file-selection-info">لم يتم إرفاق صور (اختياري)</div>
+          <div id="bookPhotosPreview" class="booking-photos-preview"></div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitClientServiceRequest()">إرسال الطلب وإضافته إلى طلباتي</button>
+        <div id="bookRequestStatus" class="status-msg"></div>
+      </div>
+    </div>
+
+
+    <!-- نافذة الملف الشخصي للفني أو العميل من لوحة المدير (تقييم + إرسال رسالة) -->
+    <div id="adminUserProfileModal" class="modal-overlay" onclick="closeAdminUserModalOnBackdrop(event)">
+      <div class="tech-modal-card">
+        <button type="button" class="modal-close-btn" aria-label="إغلاق" onclick="closeAdminUserModal()">✕</button>
+        <div id="adminUserModalBody"></div>
+      </div>
+    </div>
+
+
+    <!-- نافذة المحادثة المباشرة بين العميل والفني بعد قبول الخدمة من المدير -->
+    <div id="clientTechChatModal" class="modal-overlay" onclick="closeClientTechChatOnBackdrop(event)">
+      <div class="tech-modal-card">
+        <button type="button" class="modal-close-btn" aria-label="إغلاق" onclick="closeClientTechChat()">✕</button>
+        <div id="clientTechChatBody"></div>
+      </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="home" type="button" onclick="openPage('home')">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button class="nav-item" data-target="services" type="button" onclick="openPage('services')">
+        <svg viewBox="0 0 24 24">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span>الخدمات</span>
+      </button>
+
+      <button class="nav-item" data-target="emergency" type="button" onclick="openPage('emergency')">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2v2M4.93 4.93l1.41 1.41M19.07 4.93l-1.41 1.41M8 14a4 4 0 0 1 8 0v4H8v-4zM6 18h12v3H6z"/>
+        </svg>
+        <span>طوارئ</span>
+      </button>
+
+      <button class="nav-item" data-target="orders" type="button" onclick="openPage('orders')">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="3" width="14" height="18" rx="2"/>
+          <line x1="9" y1="8" x2="15" y2="8"/>
+          <line x1="9" y1="12" x2="15" y2="12"/>
+          <line x1="9" y1="16" x2="13" y2="16"/>
+        </svg>
+        <span>طلباتي</span>
+      </button>
+
+      <button class="nav-item" data-target="account" type="button" onclick="openPage('account', 'login')">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 20a7 7 0 0 1 14 0"/>
+        </svg>
+        <span>الحساب</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    let isLoggedIn = false;
+    let chosenService = null;
+    let currentState = { page: 'home', subView: null };
+    let historyStack = [];
+
+    (function mountLogos() {
+      const tpl = document.getElementById('logoTemplate');
+      const homeMount = document.getElementById('homeLogoMount');
+      const loginMount = document.getElementById('loginLogoMount');
+
+      if (tpl && homeMount) {
+        homeMount.appendChild(tpl.content.cloneNode(true));
+      }
+      if (tpl && loginMount) {
+        const clone = tpl.content.cloneNode(true);
+        const svg = clone.querySelector('.emblem-svg');
+        const title = clone.querySelector('.brand-title');
+        if (svg) svg.classList.add('small-logo');
+        if (title) title.classList.add('small-title');
+        loginMount.appendChild(clone);
+      }
+    })();
+
+    function updateBackButtonVisibility() {
+      const backBtn = document.getElementById('backBtn');
+      const topLoginBtn = document.getElementById('topLoginBtn');
+      const isAtRootHome = currentState.page === 'home';
+      updateAddReviewButtonVisibility();
+      if (topLoginBtn) {
+        topLoginBtn.style.display = isAtRootHome ? 'inline-flex' : 'none';
+      }
+      if (backBtn) {
+        backBtn.classList.toggle('visible', !isAtRootHome || historyStack.length > 0);
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function setFieldState(input, errEl, isValid) {
+      if (!input) return isValid;
+      input.classList.toggle('valid', isValid);
+      input.classList.toggle('invalid', !isValid);
+      if (errEl) {
+        errEl.style.display = isValid ? 'none' : 'block';
+      }
+      return isValid;
+    }
+
+    // الاسم رباعي (4 مقاطع على الأقل) بحروف عربية أو إنجليزية فقط بدون أرقام أو رموز
+    function validateQuadName(input, errId) {
+      const val = input.value.trim().replace(/\s+/g, ' ');
+      const parts = val ? val.split(' ') : [];
+      const lettersOnlyRegex = /^[\u0621-\u064Aa-zA-Z]+$/;
+      const isValid = parts.length >= 4 && parts.every(p => p.length >= 2 && lettersOnlyRegex.test(p));
+      return setFieldState(input, document.getElementById(errId), isValid);
+    }
+
+    function validateEmailField(input, errId) {
+      const val = input.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const isValid = emailRegex.test(val);
+      return setFieldState(input, document.getElementById(errId), isValid);
+    }
+
+    // كلمة المرور: 8 خانات على الأقل + حرف كبير + حرف صغير + رقم
+    function validatePasswordField(input, errId) {
+      const val = input.value;
+      const isValid = val.length >= 8 && /[A-Z]/.test(val) && /[a-z]/.test(val) && /[0-9]/.test(val);
+      return setFieldState(input, document.getElementById(errId), isValid);
+    }
+
+    function validateConfirmPassword(passId, confirmId, errId) {
+      const passInput = document.getElementById(passId);
+      const confirmInput = document.getElementById(confirmId);
+      const isValid = confirmInput.value.length > 0 && passInput.value === confirmInput.value;
+      return setFieldState(confirmInput, document.getElementById(errId), isValid);
+    }
+
+    function validateCityField(input, errId) {
+      const val = input.value.trim();
+      const cityRegex = /^[\u0621-\u064Aa-zA-Z\s-]{2,}$/;
+      const isValid = cityRegex.test(val);
+      return setFieldState(input, document.getElementById(errId), isValid);
+    }
+
+    function renderPageView(pageName, accountSubView = null) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
+      const targetPage = document.getElementById('page-' + pageName);
+      if (targetPage) targetPage.classList.add('active-page');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === pageName);
+      });
+
+      if (pageName === 'account') {
+        if (accountSubView === 'register') {
+          document.getElementById('loginView').style.display = 'none';
+          document.getElementById('registerView').style.display = 'block';
+        } else {
+          document.getElementById('loginView').style.display = 'block';
+          document.getElementById('registerView').style.display = 'none';
+          document.getElementById('loginStatusBox').style.display = 'none';
+        }
+      }
+
+      currentState = { page: pageName, subView: accountSubView };
+      updateBackButtonVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPage(pageName, accountSubView = null, pushHistory = true) {
+      if (pushHistory && (currentState.page !== pageName || currentState.subView !== accountSubView)) {
+        historyStack.push({ ...currentState });
+      }
+      renderPageView(pageName, accountSubView);
+    }
+
+    function goBack() {
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        renderPageView(prev.page, prev.subView);
+      } else if (currentState.page !== 'home') {
+        renderPageView('home', null);
+      }
+    }
+
+    function handleServiceClick(serviceName) {
+      chosenService = serviceName;
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.classList.toggle('selected', card.innerText.includes(serviceName));
+      });
+
+      const notice = document.getElementById('selectedServiceNotice');
+      if (!isLoggedIn) {
+        if (notice) {
+          notice.style.display = 'block';
+          notice.textContent = 'اخترت خدمة (' + serviceName + ') — يرجى تسجيل الدخول أولاً للمتابعة.';
+        }
+        openPage('account', 'login');
+      }
+    }
+
+    function openNewAccountView() {
+      openPage('account', 'register');
+      document.getElementById('accountTypeSelect').value = '';
+      document.getElementById('clientFormSection').style.display = 'none';
+      document.getElementById('technicianFormSection').style.display = 'none';
+      document.getElementById('registerStatusBox').style.display = 'none';
+    }
+
+    function handleAccountTypeChange() {
+      const type = document.getElementById('accountTypeSelect').value;
+      document.getElementById('clientFormSection').style.display = type === 'client' ? 'block' : 'none';
+      document.getElementById('technicianFormSection').style.display = type === 'technician' ? 'block' : 'none';
+      document.getElementById('registerStatusBox').style.display = 'none';
+    }
+
+    function handleImageSelection(event, previewId, statusId) {
+      const file = event.target.files && event.target.files[0];
+      const box = document.getElementById(previewId);
+      const statusEl = document.getElementById(statusId);
+      if (!file) return;
+
+      if (box) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          box.innerHTML = '<img src="' + e.target.result + '" alt="معاينة الصورة" />';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      if (statusEl) {
+        statusEl.textContent = 'تم تحديد: ' + file.name;
+      }
+    }
+
+    function handleMultiFilesSelection(event, statusId) {
+      const files = Array.from(event.target.files || []);
+      const statusEl = document.getElementById(statusId);
+      if (!statusEl || !files.length) return;
+      statusEl.textContent = 'تم تحديد (' + files.length + '): ' + files.map(f => f.name).join('، ');
+    }
+
+    function handleIdSelection(event, statusId) {
+      const file = event.target.files && event.target.files[0];
+      const statusEl = document.getElementById(statusId);
+      if (!file || !statusEl) return;
+      statusEl.textContent = 'تم إرفاق الهوية: ' + file.name;
+    }
+
+    function handleForgotPassword() {
+      const box = document.getElementById('loginStatusBox');
+      box.style.display = 'block';
+      box.textContent = 'تم تجهيز خيار استعادة كلمة السر (سيتم ربط إرسال رابط الاستعادة بـ Firebase Auth في مرحلة البرمجة).';
+    }
+
+    const ACCOUNTS_STORAGE_KEY = 'omnifix_saved_accounts_v1';
+    const REVIEWS_STORAGE_KEY = 'omnifix_home_reviews_v1';
+    let memoryAccountsFallback = {};
+    let memoryReviewsFallback = null;
+
+    function loadSavedAccounts() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) {}
+      return memoryAccountsFallback;
+    }
+
+    function saveAccountToStorage(emailKey, accountObj) {
+      const current = loadSavedAccounts();
+      current[emailKey] = accountObj;
+      memoryAccountsFallback = current;
+      try {
+        localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(current));
+      } catch (e) {}
+    }
+
+    const defaultHomeReviews = [
+      {
+        author: 'أحمد عبد الله',
+        stars: 5,
+        service: 'صيانة تكييف',
+        text: 'خدمة ممتازة وسريعة جداً، الفني وصل في الموعد وحل المشكلة باحترافية.'
+      },
+      {
+        author: 'سارة محمد',
+        stars: 5,
+        service: 'أعمال سباكة',
+        text: 'تعامل راقي جداً، التزام بالدقة والأسعار واضحة من البداية. أنصح بهم!'
+      },
+      {
+        author: 'محمد عثمان',
+        stars: 5,
+        service: 'أجهزة منزلية',
+        text: 'تجربة رائعة وأمانة في العمل. المنصة سهلت علي الكثير.'
+      }
+    ];
+
+    function loadHomeReviews() {
+      try {
+        const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return memoryReviewsFallback || [...defaultHomeReviews];
+    }
+
+    function saveHomeReviews(list) {
+      memoryReviewsFallback = list;
+      try {
+        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    let homeStarRating = 5;
+
+    function updateAddReviewButtonVisibility() {
+      const btn = document.getElementById('addReviewHomeBtn');
+      if (!btn) return;
+      const isClientLoggedIn = Boolean(isLoggedIn && activeRole === 'client' && clientUser);
+      btn.classList.toggle('visible', isClientLoggedIn);
+    }
+
+    function renderHomeReviews() {
+      const listEl = document.getElementById('homeReviewsList');
+      if (!listEl) return;
+      const reviews = loadHomeReviews();
+      listEl.innerHTML = reviews.map(rev => `
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-info">
+              <span class="reviewer-name">${rev.author}</span>
+              <span class="stars">${'★'.repeat(Number(rev.stars) || 5)}</span>
+            </div>
+            <span class="service-badge">${rev.service}</span>
+          </div>
+          <p class="review-text">${rev.text}</p>
+        </div>
+      `).join('');
+
+      const summaryEl = document.getElementById('homeRatingSummary');
+      if (summaryEl) {
+        const totalReviewsCount = 1200 + reviews.length;
+        const avg = (reviews.reduce((acc, r) => acc + (Number(r.stars) || 5), 0) / reviews.length).toFixed(1);
+        summaryEl.innerHTML = `
+          <span class="score">${avg}</span>
+          <span class="star-icon">★</span>
+          <span>(أكثر من ${totalReviewsCount} تقييم)</span>
+        `;
+      }
+      updateAddReviewButtonVisibility();
+    }
+
+    function openAddReviewModal() {
+      if (!(isLoggedIn && activeRole === 'client' && clientUser)) {
+        openPage('account', 'login');
+        return;
+      }
+      homeStarRating = 5;
+      setHomeStarRating(5);
+      const txt = document.getElementById('homeReviewText');
+      if (txt) txt.value = '';
+      const st = document.getElementById('homeReviewStatus');
+      if (st) st.style.display = 'none';
+      document.getElementById('addHomeReviewModal').classList.add('open');
+    }
+
+    function closeAddReviewModal() {
+      const modal = document.getElementById('addHomeReviewModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function closeAddReviewModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'addHomeReviewModal') {
+        closeAddReviewModal();
+      }
+    }
+
+    function setHomeStarRating(num) {
+      homeStarRating = num;
+      const btns = document.querySelectorAll('#homeStarPickerRow .star-pick-btn');
+      btns.forEach((btn, i) => {
+        btn.classList.toggle('active', i < num);
+      });
+    }
+
+    function submitHomeReview() {
+      const serviceVal = document.getElementById('homeReviewService').value;
+      const textVal = document.getElementById('homeReviewText').value.trim();
+      const statusBox = document.getElementById('homeReviewStatus');
+
+      if (!textVal) {
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'يرجى كتابة تعليق قبل النشر.';
+        return;
+      }
+
+      const authorName = (clientUser && clientUser.name) ? clientUser.name : 'عميل OmniFix';
+      const currentReviews = loadHomeReviews();
+      currentReviews.unshift({
+        author: authorName,
+        stars: homeStarRating,
+        service: serviceVal,
+        text: textVal
+      });
+      saveHomeReviews(currentReviews);
+      renderHomeReviews();
+      closeAddReviewModal();
+    }
+
+
+    const PRECONFIGURED_ADMIN = {
+      role: 'admin',
+      name: 'مدير النظام الرئيسي',
+      email: 'admin@gmail.com',
+      password: 'Admin@123'
+    };
+
+
+    let adminApprovedServices = ['كهرباء', 'سباكة', 'تكييف'];
+    let clientTechChats = {
+      'OM-1042': [
+        { sender: 'م. طارق الحسن', role: 'technician', text: 'مرحباً بك، تم اعتماد طلب الصيانة وسأكون في الموعد المحدد.', time: '02:00 م' }
+      ]
+    };
+    let activeChatOrderId = null;
+
+    function approveServiceByAdmin(serviceName) {
+      if (!adminApprovedServices.includes(serviceName)) {
+        adminApprovedServices.push(serviceName);
+      }
+      renderAdminDashboard();
+    }
+
+    function openClientTechChat(orderId) {
+      activeChatOrderId = orderId;
+      renderClientTechChatModal();
+      document.getElementById('clientTechChatModal').classList.add('open');
+    }
+
+    function closeClientTechChat() {
+      const modal = document.getElementById('clientTechChatModal');
+      if (modal) modal.classList.remove('open');
+      activeChatOrderId = null;
+    }
+
+    function closeClientTechChatOnBackdrop(event) {
+      if (event.target && event.target.id === 'clientTechChatModal') {
+        closeClientTechChat();
+      }
+    }
+
+    function sendClientTechChatMessage() {
+      if (!activeChatOrderId) return;
+      const input = document.getElementById('clientTechChatInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (!clientTechChats[activeChatOrderId]) {
+        clientTechChats[activeChatOrderId] = [];
+      }
+
+      const senderRole = (isLoggedIn && activeRole === 'technician') ? 'technician' : 'client';
+      const senderName = senderRole === 'technician'
+        ? ((techUser && techUser.name) ? techUser.name : 'الفني')
+        : ((clientUser && clientUser.name) ? clientUser.name : 'العميل');
+
+      clientTechChats[activeChatOrderId].push({
+        sender: senderName,
+        role: senderRole,
+        text: text,
+        time: 'الآن'
+      });
+
+      input.value = '';
+      renderClientTechChatModal();
+    }
+
+    function renderClientTechChatModal() {
+      const body = document.getElementById('clientTechChatBody');
+      if (!body || !activeChatOrderId) return;
+
+      const order = ordersData.find(o => o.id === activeChatOrderId);
+      const techName = (order && order.technician && order.technician.name) ? order.technician.name : 'الفني المختص';
+      const techSpec = (order && order.technician && order.technician.specialty) ? order.technician.specialty : 'فني صيانة';
+      const serviceTitle = order ? (order.icon + ' ' + order.service + ' #' + order.id) : ('طلب #' + activeChatOrderId);
+      const msgs = clientTechChats[activeChatOrderId] || [];
+
+      const msgsHtml = msgs.length ? msgs.map(m => `
+        <div class="chat-msg-row ${m.role === 'technician' ? 'from-tech' : 'from-client'}">
+          <div class="chat-msg-meta">
+            <span>${m.sender}</span>
+            <span>${m.time}</span>
+          </div>
+          <div>${m.text}</div>
+        </div>
+      `).join('') : '<div style="text-align:center; color:var(--text-muted); font-size:0.78rem; padding:12px;">ابدأ المحادثة الآن مع الفني لتنسيق تفاصيل العمل.</div>';
+
+      body.innerHTML = `
+        <div class="tech-modal-header" style="margin-bottom:10px;">
+          <div class="tech-modal-avatar">${getTechAvatarSvg(techName)}</div>
+          <div class="tech-modal-name">💬 محادثة مع ${techName}</div>
+          <div class="tech-modal-spec">${techSpec} • ${serviceTitle}</div>
+        </div>
+
+        <div class="chat-box-messages" id="chatMessagesScrollBox">
+          ${msgsHtml}
+        </div>
+
+        <div class="chat-input-row">
+          <input id="clientTechChatInput" type="text" class="form-input" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter') sendClientTechChatMessage()" />
+          <button type="button" class="admin-mini-btn" style="padding:10px 14px;" onclick="sendClientTechChatMessage()">إرسال</button>
+        </div>
+      `;
+
+      const box = document.getElementById('chatMessagesScrollBox');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    let adminActiveTab = 'technicians'; // 'technicians' | 'clients' | 'services' | 'orders'
+    let adminSortBy = 'default'; // 'default' | 'name' | 'time' | 'date' | 'urgency'
+    let deletedAdminTechEmails = [];
+    let deletedAdminClientEmails = [];
+    let adminTechOverrides = {};
+    let adminClientOverrides = {};
+    let adminUserMessages = {};
+    let adminUserReviews = {};
+    let activeAdminProfileTarget = null; // { role: 'technician'|'client', email: string }
+    let adminModalSelectedStars = 5;
+
+    function getManagedTechniciansList() {
+      const accounts = loadSavedAccounts();
+      const dynamicTechs = Object.values(accounts)
+        .filter(acc => acc && acc.role === 'technician' && !deletedAdminTechEmails.includes(acc.email))
+        .map(acc => {
+          const ov = adminTechOverrides[acc.email] || {};
+          const activityStatus = ov.activityStatus || acc.activityStatus || 'في حالة عمل';
+          return {
+            email: acc.email,
+            name: acc.name,
+            specialty: acc.specialty || 'فني صيانة',
+            workArea: acc.workArea || 'رفاعة',
+            experience: acc.experience || 'غير محدد',
+            bio: acc.bio || 'فني مسجل في منصة OmniFix لتقديم خدمات الصيانة.',
+            stars: ov.stars !== undefined ? ov.stars : (Number(acc.stars) || 100),
+            rating: ov.rating !== undefined ? ov.rating : 4.9,
+            activityStatus: activityStatus
+          };
+        });
+
+      const sampleTechs = [
+        {
+          email: 'tareq.tech@omnifix.app',
+          name: 'م. طارق الحسن محمد علي',
+          specialty: 'فني تكييف',
+          workArea: 'رفاعة والقرى المجاورة',
+          experience: '7 سنوات',
+          bio: 'متخصص في صيانة وتركيب جميع أنواع المكيفات الاسبليت والشباك وفحص دوائر التبريد.',
+          stars: 148,
+          rating: 4.9,
+          activityStatus: 'في حالة عمل'
+        },
+        {
+          email: 'osman.tech@omnifix.app',
+          name: 'عثمان الفكي أحمد الطيب',
+          specialty: 'فني سباكة',
+          workArea: 'رفاعة - جميع الأحياء',
+          experience: '9 سنوات',
+          bio: 'خبرة واسعة في كشف وإصلاح تسربات المياه وتأسيس وصيانة شبكات السباكة الحديثة.',
+          stars: 215,
+          rating: 4.8,
+          activityStatus: 'غير نشط'
+        },
+        {
+          email: 'khaled.tech@omnifix.app',
+          name: 'خالد عبد الرحمن',
+          specialty: 'فني كهرباء منازل',
+          workArea: 'رفاعة - الحي الشرقي والأوسط',
+          experience: '6 سنوات',
+          bio: 'فني كهرباء معتمد لصيانة الطبلونات والقواطع وتوزيع الأحمال الكهربائية بأمان.',
+          stars: 174,
+          rating: 5.0,
+          activityStatus: 'في حالة عمل'
+        }
+      ].filter(t => !deletedAdminTechEmails.includes(t.email)).map(t => {
+        const ov = adminTechOverrides[t.email] || {};
+        return {
+          ...t,
+          stars: ov.stars !== undefined ? ov.stars : t.stars,
+          rating: ov.rating !== undefined ? ov.rating : t.rating,
+          activityStatus: ov.activityStatus || t.activityStatus
+        };
+      });
+
+      return [...dynamicTechs, ...sampleTechs];
+    }
+
+    function getManagedClientsList() {
+      const accounts = loadSavedAccounts();
+      const dynamicClients = Object.values(accounts)
+        .filter(acc => acc && acc.role === 'client' && !deletedAdminClientEmails.includes(acc.email))
+        .map(acc => {
+          const ov = adminClientOverrides[acc.email] || {};
+          return {
+            email: acc.email,
+            name: acc.name,
+            city: acc.city || 'رفاعة',
+            ordersCount: ov.ordersCount !== undefined ? ov.ordersCount : 1,
+            rating: ov.rating !== undefined ? ov.rating : 5.0,
+            status: ov.status || 'نشط'
+          };
+        });
+
+      const sampleClients = [
+        {
+          email: 'ahmed.client@omnifix.app',
+          name: 'أحمد عبد الله محمد',
+          city: 'رفاعة - الحي الشمالي',
+          ordersCount: 4,
+          rating: 5.0,
+          status: 'نشط'
+        },
+        {
+          email: 'sara.client@omnifix.app',
+          name: 'سارة محمد عثمان',
+          city: 'رفاعة - الحي الشرقي',
+          ordersCount: 3,
+          rating: 4.9,
+          status: 'نشط'
+        },
+        {
+          email: 'mohamed.client@omnifix.app',
+          name: 'محمد عثمان إبراهيم',
+          city: 'رفاعة - السوق',
+          ordersCount: 2,
+          rating: 4.8,
+          status: 'نشط'
+        }
+      ].filter(c => !deletedAdminClientEmails.includes(c.email)).map(c => {
+        const ov = adminClientOverrides[c.email] || {};
+        return {
+          ...c,
+          rating: ov.rating !== undefined ? ov.rating : c.rating,
+          status: ov.status || c.status
+        };
+      });
+
+      return [...dynamicClients, ...sampleClients];
+    }
+
+    function getTotalStarsAcrossAllTechnicians(techs) {
+      return techs.reduce((sum, t) => sum + (Number(t.stars) || 0), 0);
+    }
+
+    function setTechTemporaryPauseByAdmin(email) {
+      adminTechOverrides[email] = {
+        ...(adminTechOverrides[email] || {}),
+        activityStatus: 'إيقاف مؤقت'
+      };
+      const accounts = loadSavedAccounts();
+      if (accounts[email]) {
+        accounts[email].activityStatus = 'إيقاف مؤقت';
+        saveAccountToStorage(email, accounts[email]);
+      }
+      renderAdminDashboard();
+    }
+
+    function reactivateTechnicianByAdmin(email) {
+      adminTechOverrides[email] = {
+        ...(adminTechOverrides[email] || {}),
+        activityStatus: 'في حالة عمل'
+      };
+      const accounts = loadSavedAccounts();
+      if (accounts[email]) {
+        accounts[email].activityStatus = 'في حالة عمل';
+        saveAccountToStorage(email, accounts[email]);
+      }
+      renderAdminDashboard();
+    }
+
+    function deleteTechnicianAccountByAdmin(email) {
+      if (!deletedAdminTechEmails.includes(email)) {
+        deletedAdminTechEmails.push(email);
+      }
+      const accounts = loadSavedAccounts();
+      if (accounts[email]) {
+        delete accounts[email];
+        try {
+          localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+        } catch (e) {}
+      }
+      renderAdminDashboard();
+    }
+
+    function deleteClientAccountByAdmin(email) {
+      if (!deletedAdminClientEmails.includes(email)) {
+        deletedAdminClientEmails.push(email);
+      }
+      const accounts = loadSavedAccounts();
+      if (accounts[email]) {
+        delete accounts[email];
+        try {
+          localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+        } catch (e) {}
+      }
+      renderAdminDashboard();
+    }
+
+    function openAdminUserProfile(role, email) {
+      activeAdminProfileTarget = { role, email };
+      adminModalSelectedStars = 5;
+      renderAdminUserModalContent();
+      document.getElementById('adminUserProfileModal').classList.add('open');
+    }
+
+    function closeAdminUserModal() {
+      const modal = document.getElementById('adminUserProfileModal');
+      if (modal) modal.classList.remove('open');
+      activeAdminProfileTarget = null;
+    }
+
+    function closeAdminUserModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'adminUserProfileModal') {
+        closeAdminUserModal();
+      }
+    }
+
+    function setAdminModalStars(num) {
+      adminModalSelectedStars = num;
+      document.querySelectorAll('#adminModalStarRow .star-pick-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx < num);
+      });
+    }
+
+    function submitAdminUserEvaluation() {
+      if (!activeAdminProfileTarget) return;
+      const { role, email } = activeAdminProfileTarget;
+      const noteInput = document.getElementById('adminEvalNoteInput');
+      const noteText = noteInput ? noteInput.value.trim() : '';
+      const statusBox = document.getElementById('adminModalActionStatus');
+
+      const key = role + ':' + email;
+      if (!adminUserReviews[key]) adminUserReviews[key] = [];
+      adminUserReviews[key].unshift({
+        stars: adminModalSelectedStars,
+        note: noteText || 'تقييم إداري معتمد من مدير النظام',
+        date: '2026-12-11'
+      });
+
+      const avg = Number((adminUserReviews[key].reduce((s, r) => s + r.stars, 0) / adminUserReviews[key].length).toFixed(1));
+      if (role === 'technician') {
+        const techs = getManagedTechniciansList();
+        const t = techs.find(item => item.email === email);
+        const currentStars = t ? Number(t.stars) : 100;
+        adminTechOverrides[email] = {
+          ...(adminTechOverrides[email] || {}),
+          rating: avg,
+          stars: currentStars + adminModalSelectedStars
+        };
+      } else {
+        adminClientOverrides[email] = {
+          ...(adminClientOverrides[email] || {}),
+          rating: avg
+        };
+      }
+
+      renderAdminDashboard();
+      renderAdminUserModalContent();
+      const updatedStatus = document.getElementById('adminModalActionStatus');
+      if (updatedStatus) {
+        updatedStatus.style.display = 'block';
+        updatedStatus.textContent = 'تم حفظ تقييم المدير (' + adminModalSelectedStars + ' نجوم) وتحديث الملف الشخصي بنجاح.';
+      }
+    }
+
+    function sendAdminDirectMessage() {
+      if (!activeAdminProfileTarget) return;
+      const { role, email } = activeAdminProfileTarget;
+      const msgInput = document.getElementById('adminDirectMessageInput');
+      const text = msgInput ? msgInput.value.trim() : '';
+      const statusBox = document.getElementById('adminModalActionStatus');
+
+      if (!text) {
+        if (statusBox) {
+          statusBox.style.display = 'block';
+          statusBox.textContent = 'يرجى كتابة نص الرسالة قبل الإرسال.';
+        }
+        return;
+      }
+
+      const key = role + ':' + email;
+      if (!adminUserMessages[key]) adminUserMessages[key] = [];
+      adminUserMessages[key].unshift({
+        sender: 'مدير النظام',
+        text: text,
+        time: 'الآن'
+      });
+
+      renderAdminUserModalContent();
+      const updatedStatus = document.getElementById('adminModalActionStatus');
+      if (updatedStatus) {
+        updatedStatus.style.display = 'block';
+        updatedStatus.textContent = 'تم إرسال الرسالة من مدير النظام بنجاح.';
+      }
+    }
+
+    function renderAdminUserModalContent() {
+      const body = document.getElementById('adminUserModalBody');
+      if (!body || !activeAdminProfileTarget) return;
+      const { role, email } = activeAdminProfileTarget;
+
+      let userObj = null;
+      if (role === 'technician') {
+        userObj = getManagedTechniciansList().find(t => t.email === email);
+      } else {
+        userObj = getManagedClientsList().find(c => c.email === email);
+      }
+      if (!userObj) return;
+
+      const key = role + ':' + email;
+      const msgs = adminUserMessages[key] || [];
+      const evals = adminUserReviews[key] || [];
+
+      const starsPickerHtml = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" class="star-pick-btn ${n <= adminModalSelectedStars ? 'active' : ''}" onclick="setAdminModalStars(${n})">★</button>
+      `).join('');
+
+      const avatarHtml = role === 'technician'
+        ? getTechAvatarSvg(userObj.name)
+        : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:#191d28;">👤</div>';
+
+      const statsHtml = role === 'technician'
+        ? `
+          <div class="tech-stats-row">
+            <div class="tech-stat-box">
+              <div class="tech-stat-val">★ ${userObj.rating}</div>
+              <div class="tech-stat-lbl">التقييم</div>
+            </div>
+            <div class="tech-stat-box">
+              <div class="tech-stat-val">★ ${userObj.stars}</div>
+              <div class="tech-stat-lbl">النجوم</div>
+            </div>
+            <div class="tech-stat-box">
+              <div class="tech-stat-val">${userObj.experience}</div>
+              <div class="tech-stat-lbl">الخبرة</div>
+            </div>
+          </div>
+          <div class="tech-bio-box">
+            <div><strong style="color:var(--gold-light);">التخصص:</strong> ${userObj.specialty}</div>
+            <div><strong style="color:var(--gold-light);">منطقة العمل:</strong> ${userObj.workArea}</div>
+            <div><strong style="color:var(--gold-light);">حالة النشاط:</strong> ${userObj.activityStatus}</div>
+            <div><strong style="color:var(--gold-light);">البريد:</strong> ${userObj.email}</div>
+          </div>
+        `
+        : `
+          <div class="tech-stats-row">
+            <div class="tech-stat-box">
+              <div class="tech-stat-val">★ ${userObj.rating}</div>
+              <div class="tech-stat-lbl">تقييم العميل</div>
+            </div>
+            <div class="tech-stat-box">
+              <div class="tech-stat-val">${userObj.ordersCount}</div>
+              <div class="tech-stat-lbl">الطلبات</div>
+            </div>
+            <div class="tech-stat-box">
+              <div class="tech-stat-val">${userObj.status}</div>
+              <div class="tech-stat-lbl">الحالة</div>
+            </div>
+          </div>
+          <div class="tech-bio-box">
+            <div><strong style="color:var(--gold-light);">المدينة / الموقع:</strong> ${userObj.city}</div>
+            <div><strong style="color:var(--gold-light);">البريد الإلكتروني:</strong> ${userObj.email}</div>
+          </div>
+        `;
+
+      const evalsHistoryHtml = evals.length ? evals.map(ev => `
+        <div class="mini-review-item">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <strong style="color:var(--gold-light);">تقييم المدير (${ev.date})</strong>
+            <span style="color:var(--gold-primary);">${'★'.repeat(ev.stars)}</span>
+          </div>
+          <div>${ev.note}</div>
+        </div>
+      `).join('') : '';
+
+      const msgsHistoryHtml = msgs.length ? `
+        <div class="tech-reviews-history">
+          <h5>📨 سجل رسائل المدير المرسلة (${msgs.length})</h5>
+          <div class="admin-msg-list">
+            ${msgs.map(m => `
+              <div class="admin-msg-bubble">
+                <div class="admin-msg-meta"><span>${m.sender}</span><span>${m.time}</span></div>
+                <div>${m.text}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="tech-modal-header">
+          <div class="tech-modal-avatar">${avatarHtml}</div>
+          <div class="tech-modal-name">${userObj.name}</div>
+          <div class="tech-modal-spec">${role === 'technician' ? 'ملف الفني الشخصي' : 'ملف العميل الشخصي'}</div>
+        </div>
+
+        ${statsHtml}
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" style="text-align:center;">⭐ تقييم ${role === 'technician' ? 'الفني' : 'العميل'} من الإدارة</label>
+          <div class="star-rating-picker" id="adminModalStarRow">${starsPickerHtml}</div>
+          <input id="adminEvalNoteInput" type="text" class="form-input" placeholder="ملاحظة التقييم الإداري (اختياري)..." style="margin-bottom:8px;" />
+          <button type="button" class="submit-btn" onclick="submitAdminUserEvaluation()">حفظ التقييم</button>
+        </div>
+
+        <div class="form-group" style="margin-top:12px; border-top:1px solid rgba(212,175,55,0.22); padding-top:10px;">
+          <label class="form-label">✉️ إرسال رسالة مباشرة إلى ${userObj.name}</label>
+          <textarea id="adminDirectMessageInput" class="form-textarea" style="min-height:64px;" placeholder="اكتب رسالتك الإدارية أو التنبيه هنا..."></textarea>
+          <button type="button" class="submit-btn" style="margin-top:8px;" onclick="sendAdminDirectMessage()">إرسال الرسالة</button>
+        </div>
+
+        <div id="adminModalActionStatus" class="status-msg"></div>
+
+        ${evalsHistoryHtml ? `<div class="tech-reviews-history"><h5>سجل تقييمات المدير</h5>${evalsHistoryHtml}</div>` : ''}
+        ${msgsHistoryHtml}
+      `;
+    }
+
+    function getSortedOrdersForAdmin() {
+      const list = [...ordersData];
+      const urgencyWeight = {
+        'طارئ جداً': 3,
+        'متوسط': 2,
+        'عادي': 1
+      };
+
+      if (adminSortBy === 'name') {
+        return list.sort((a, b) => {
+          const nameA = (a.technician && a.technician.name) ? a.technician.name : (a.service || '');
+          const nameB = (b.technician && b.technician.name) ? b.technician.name : (b.service || '');
+          return nameA.localeCompare(nameB, 'ar');
+        });
+      }
+      if (adminSortBy === 'time') {
+        return list.sort((a, b) => String(a.time || '').localeCompare(String(b.time || ''), 'ar'));
+      }
+      if (adminSortBy === 'date') {
+        return list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      }
+      if (adminSortBy === 'urgency') {
+        return list.sort((a, b) => (urgencyWeight[b.urgency] || 1) - (urgencyWeight[a.urgency] || 1));
+      }
+      return list;
+    }
+
+    function changeAdminSortBy(sortVal) {
+      adminSortBy = sortVal;
+      renderAdminDashboard();
+    }
+
+    function assignOrderToTechnicianByAdmin(orderId, selectId) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const chosenTechName = sel.value;
+      if (!chosenTechName) return;
+
+      const order = ordersData.find(o => o.id === orderId);
+      const techs = getManagedTechniciansList();
+      const matchedTech = techs.find(t => t.name === chosenTechName);
+
+      if (order) {
+        order.technician = {
+          ...(order.technician || {}),
+          name: chosenTechName,
+          specialty: matchedTech ? matchedTech.specialty : (order.technician ? order.technician.specialty : 'فني صيانة'),
+          workArea: matchedTech ? matchedTech.workArea : (order.technician ? order.technician.workArea : 'رفاعة'),
+          experience: matchedTech ? matchedTech.experience : (order.technician ? order.technician.experience : '5 سنوات')
+        };
+        if (order.status === 'قيد الانتظار') {
+          order.status = 'قيد التنفيذ';
+        }
+      }
+
+      renderOrders();
+      renderAdminDashboard();
+    }
+
+    let deletedDefaultServices = [];
+    let extraServicesList = [];
+
+    function syncServicesGridDom() {
+      const grid = document.querySelector('#page-services .services-grid');
+      if (!grid) return;
+
+      const baseServices = [
+        { name: 'كهرباء', icon: '⚡' },
+        { name: 'سباكة', icon: '🔧' },
+        { name: 'نجارة', icon: '🪚' },
+        { name: 'تكييف', icon: '❄️' },
+        { name: 'دهان', icon: '🎨' },
+        { name: 'أجهزة منزلية', icon: '🏠' }
+      ];
+
+      const visibleBase = baseServices.filter(s => !deletedDefaultServices.includes(s.name));
+      const allServices = [...visibleBase, ...extraServicesList];
+
+      grid.innerHTML = allServices.map(srv => {
+        const safeName = srv.name.replace(/'/g, "\'");
+        return `
+          <div class="service-card" onclick="handleServiceClick('${safeName}')">
+            <span class="service-icon">${srv.icon || '🛠️'}</span>
+            <div class="service-name">${srv.name}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getServiceRequestCountsMap() {
+      const baselineCounts = {
+        'كهرباء': 42,
+        'سباكة': 58,
+        'نجارة': 24,
+        'تكييف': 67,
+        'دهان': 19,
+        'أجهزة منزلية': 35
+      };
+
+      const countsMap = { ...baselineCounts };
+      ordersData.forEach(order => {
+        const srvName = (order.service || '').trim();
+        if (!srvName) return;
+        countsMap[srvName] = (countsMap[srvName] || 0) + 1;
+      });
+      return countsMap;
+    }
+
+    function getAllServicesWithDetails() {
+      const countsMap = getServiceRequestCountsMap();
+      return Array.from(document.querySelectorAll('#page-services .service-card')).map(card => {
+        const nameEl = card.querySelector('.service-name');
+        const iconEl = card.querySelector('.service-icon');
+        const name = nameEl ? nameEl.textContent.trim() : card.innerText.trim();
+        const icon = iconEl ? iconEl.textContent.trim() : '🛠️';
+        const isCustom = extraServicesList.some(item => item.name === name);
+        return {
+          name,
+          icon,
+          isCustom,
+          requestCount: countsMap[name] || 0
+        };
+      });
+    }
+
+    function addNewServiceByAdmin() {
+      const nameInput = document.getElementById('adminNewServiceName');
+      const iconSelect = document.getElementById('adminNewServiceIcon');
+      const statusEl = document.getElementById('adminServiceActionStatus');
+      if (!nameInput) return;
+
+      const newName = nameInput.value.trim();
+      const newIcon = iconSelect ? iconSelect.value : '🛠️';
+
+      if (!newName) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = 'يرجى إدخال اسم الخدمة الجديدة أولاً.';
+        }
+        return;
+      }
+
+      const existingNames = getAllServicesWithDetails().map(s => s.name);
+      if (existingNames.includes(newName)) {
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.textContent = 'هذه الخدمة موجودة بالفعل في القائمة.';
+        }
+        return;
+      }
+
+      if (deletedDefaultServices.includes(newName)) {
+        deletedDefaultServices = deletedDefaultServices.filter(n => n !== newName);
+      } else {
+        extraServicesList.push({ name: newName, icon: newIcon });
+      }
+
+      if (!serviceIconsMap[newName]) {
+        serviceIconsMap[newName] = newIcon;
+      }
+
+      nameInput.value = '';
+      syncServicesGridDom();
+      renderAdminDashboard();
+
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'تمت إضافة الخدمة (' + newName + ') بنجاح.';
+      }
+    }
+
+    function deleteServiceByAdmin(serviceName) {
+      const isExtra = extraServicesList.some(item => item.name === serviceName);
+      if (isExtra) {
+        extraServicesList = extraServicesList.filter(item => item.name !== serviceName);
+      } else if (!deletedDefaultServices.includes(serviceName)) {
+        deletedDefaultServices.push(serviceName);
+      }
+
+      syncServicesGridDom();
+      renderAdminDashboard();
+    }
+
+    function switchAdminTab(tabName) {
+      adminActiveTab = tabName;
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const mount = document.getElementById('adminDashboardMount');
+      if (!mount) return;
+
+      const techs = getManagedTechniciansList();
+      const clients = getManagedClientsList();
+      const totalStars = getTotalStarsAcrossAllTechnicians(techs);
+      const servicesList = getAllServicesWithDetails();
+
+      const techniciansSectionHtml = techs.length ? techs.map(t => {
+        const isPaused = t.activityStatus === 'إيقاف مؤقت';
+        const isActiveWork = t.activityStatus === 'في حالة عمل';
+        const statusCls = isActiveWork ? 'approved' : 'suspended';
+        const actionBtnHtml = isPaused
+          ? `<button type="button" class="admin-mini-btn" onclick="reactivateTechnicianByAdmin('${t.email}')">▶️ إعادة تفعيل</button>`
+          : `<button type="button" class="admin-mini-btn" onclick="setTechTemporaryPauseByAdmin('${t.email}')">⏸️ إيقاف مؤقت</button>`;
+
+        return `
+          <div class="admin-item-card">
+            <div class="admin-item-top">
+              <span class="admin-item-title admin-clickable-name" onclick="openAdminUserProfile('technician', '${t.email}')">${t.name}</span>
+              <span class="admin-pill-status ${statusCls}">${t.activityStatus}</span>
+            </div>
+            <div class="admin-item-meta">
+              <strong>التخصص:</strong> ${t.specialty} • <strong>النجوم:</strong> ★ ${t.stars} • <strong>التقييم:</strong> ★ ${t.rating}
+            </div>
+            <div class="admin-actions-row">
+              <button type="button" class="admin-mini-btn" onclick="openAdminUserProfile('technician', '${t.email}')">👤 الملف الشخصي والتقييم والرسالة</button>
+              ${actionBtnHtml}
+              <button type="button" class="admin-mini-btn danger" onclick="deleteTechnicianAccountByAdmin('${t.email}')">🗑️ حذف الحساب</button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="admin-item-meta">لا توجد حسابات فنيين حالياً.</div>';
+
+      const clientsSectionHtml = clients.length ? clients.map(c => `
+        <div class="admin-item-card">
+          <div class="admin-item-top">
+            <span class="admin-item-title admin-clickable-name" onclick="openAdminUserProfile('client', '${c.email}')">${c.name}</span>
+            <span class="admin-pill-status approved">${c.status}</span>
+          </div>
+          <div class="admin-item-meta">
+            <strong>المدينة:</strong> ${c.city} • <strong>التقييم:</strong> ★ ${c.rating} • <strong>الطلبات:</strong> ${c.ordersCount}
+          </div>
+          <div class="admin-actions-row">
+            <button type="button" class="admin-mini-btn" onclick="openAdminUserProfile('client', '${c.email}')">👤 الملف الشخصي والتقييم والرسالة</button>
+            <button type="button" class="admin-mini-btn danger" onclick="deleteClientAccountByAdmin('${c.email}')">🗑️ حذف العميل</button>
+          </div>
+        </div>
+      `).join('') : '<div class="admin-item-meta">لا توجد حسابات عملاء حالياً.</div>';
+
+      const servicesSectionHtml = `
+        <div class="admin-add-service-box">
+          <div style="font-size:0.84rem; font-weight:800; color:var(--gold-light);">➕ إضافة خدمة جديدة</div>
+          <div class="admin-add-service-row">
+            <select id="adminNewServiceIcon" class="form-select" style="width:74px; padding:8px 6px;">
+              <option value="🛠️">🛠️</option>
+              <option value="⚡">⚡</option>
+              <option value="🔧">🔧</option>
+              <option value="🪚">🪚</option>
+              <option value="❄️">❄️</option>
+              <option value="🎨">🎨</option>
+              <option value="🏠">🏠</option>
+            </select>
+            <input id="adminNewServiceName" type="text" class="form-input" placeholder="اكتب اسم الخدمة الجديدة..." />
+            <button type="button" class="admin-mini-btn" style="padding:8px 12px;" onclick="addNewServiceByAdmin()">إضافة</button>
+          </div>
+          <div id="adminServiceActionStatus" class="status-msg" style="margin-top:8px;"></div>
+        </div>
+
+        ${servicesList.length ? servicesList.map(srv => {
+          const safeName = srv.name.replace(/'/g, "\'");
+          return `
+            <div class="admin-service-toggle-row">
+              <div>
+                <div style="font-size:0.88rem; font-weight:800; color:#fff;">
+                  ${srv.icon} ${srv.name}
+                  <span class="admin-service-count-badge">عدد الطلبات: ${srv.requestCount}</span>
+                  ${adminApprovedServices.includes(srv.name) ? '<span class="admin-approved-badge">✓ مقبولة</span>' : '<span class="admin-pill-status">بانتظار القبول</span>'}
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${!adminApprovedServices.includes(srv.name) ? `<button type="button" class="admin-mini-btn" onclick="approveServiceByAdmin('${safeName}')">✅ قبول الخدمة</button>` : ''}
+                <button type="button" class="admin-mini-btn danger" onclick="deleteServiceByAdmin('${safeName}')">🗑️ حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('') : '<div class="admin-item-meta">لا توجد خدمات مضافة حالياً.</div>'}
+      `;
+
+      const availableTechsForAssign = techs.filter(t => t.activityStatus !== 'إيقاف مؤقت');
+      const sortedOrders = getSortedOrdersForAdmin();
+
+      const sortBarHtml = `
+        <div class="admin-sort-row">
+          <span class="admin-sort-label">🔀 تصنيف حسب:</span>
+          <select class="admin-sort-select" onchange="changeAdminSortBy(this.value)">
+            <option value="default" ${adminSortBy === 'default' ? 'selected' : ''}>الترتيب الافتراضي</option>
+            <option value="name" ${adminSortBy === 'name' ? 'selected' : ''}>الاسم</option>
+            <option value="time" ${adminSortBy === 'time' ? 'selected' : ''}>الوقت</option>
+            <option value="date" ${adminSortBy === 'date' ? 'selected' : ''}>التاريخ</option>
+            <option value="urgency" ${adminSortBy === 'urgency' ? 'selected' : ''}>حالة الضرورة</option>
+          </select>
+        </div>
+      `;
+
+      const ordersItemsHtml = sortedOrders.length ? sortedOrders.map((order, idx) => {
+        const selId = 'assignTechSel_' + idx;
+        const currentAssignedName = (order.technician && order.technician.name) ? order.technician.name : '';
+        const urgencyLabel = order.urgency || 'عادي';
+        const optionsHtml = availableTechsForAssign.map(t => {
+          const selectedAttr = t.name === currentAssignedName ? 'selected' : '';
+          return `<option value="${t.name}" ${selectedAttr}>${t.name} (${t.specialty} • ${t.activityStatus})</option>`;
+        }).join('');
+
+        return `
+          <div class="admin-item-card">
+            <div class="admin-item-top">
+              <span class="admin-item-title">${order.icon} طلب ${order.service} (#${order.id})</span>
+              <span class="admin-pill-status approved">${order.status}</span>
+            </div>
+            <div class="admin-item-meta">
+              <strong>الضرورة:</strong> ${urgencyLabel} • <strong>التاريخ:</strong> ${order.date} • <strong>الوقت:</strong> ${order.time}<br/>
+              <strong>موقع العميل:</strong> ${order.location}<br/>
+              <strong>تفاصيل العميل:</strong> ${order.notes}<br/>
+              <strong>الفني الحالي:</strong> ${currentAssignedName || 'غير معيّن بعد'}
+            </div>
+            <div class="admin-assign-row">
+              <select id="${selId}" class="admin-assign-select">
+                <option value="">-- اختر الفني المناسب --</option>
+                ${optionsHtml}
+              </select>
+              <button type="button" class="admin-mini-btn" onclick="assignOrderToTechnicianByAdmin('${order.id}', '${selId}')">إسناد للفني</button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="admin-item-meta">لا توجد طلبات عملاء حالياً.</div>';
+
+      const ordersSectionHtml = sortBarHtml + ordersItemsHtml;
+
+      let activeSectionBody = techniciansSectionHtml;
+      if (adminActiveTab === 'clients') {
+        activeSectionBody = clientsSectionHtml;
+      } else if (adminActiveTab === 'services') {
+        activeSectionBody = servicesSectionHtml;
+      } else if (adminActiveTab === 'orders') {
+        activeSectionBody = ordersSectionHtml;
+      }
+
+      mount.innerHTML = `
+        <div class="admin-dashboard-card">
+          <div class="admin-logo-wrap" id="adminDashboardLogoMount"></div>
+
+          <div class="admin-header-box">
+            <div class="admin-title">🛡️ لوحة تحكم مدير النظام</div>
+            <div class="admin-sub">اضغط على اسم أي فني أو عميل للدخول إلى ملفه الشخصي وتقييمه ومراسلته</div>
+          </div>
+
+          <div class="admin-stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="admin-stat-box">
+              <div class="admin-stat-num">${techs.length}</div>
+              <div class="admin-stat-lbl">الفنيون</div>
+            </div>
+            <div class="admin-stat-box">
+              <div class="admin-stat-num">${clients.length}</div>
+              <div class="admin-stat-lbl">العملاء</div>
+            </div>
+            <div class="admin-stat-box">
+              <div class="admin-stat-num">★ ${totalStars}</div>
+              <div class="admin-stat-lbl">النجوم</div>
+            </div>
+            <div class="admin-stat-box">
+              <div class="admin-stat-num">${servicesList.length}</div>
+              <div class="admin-stat-lbl">الخدمات</div>
+            </div>
+          </div>
+
+          <div class="admin-tabs-bar" style="grid-template-columns: repeat(4, 1fr);">
+            <button type="button" class="admin-tab-btn ${adminActiveTab === 'technicians' ? 'active' : ''}" onclick="switchAdminTab('technicians')">🛠️ الفنيون</button>
+            <button type="button" class="admin-tab-btn ${adminActiveTab === 'clients' ? 'active' : ''}" onclick="switchAdminTab('clients')">👥 العملاء</button>
+            <button type="button" class="admin-tab-btn ${adminActiveTab === 'services' ? 'active' : ''}" onclick="switchAdminTab('services')">⚙️ الخدمات</button>
+            <button type="button" class="admin-tab-btn ${adminActiveTab === 'orders' ? 'active' : ''}" onclick="switchAdminTab('orders')">📋 الطلبات</button>
+          </div>
+
+          <div>${activeSectionBody}</div>
+
+          <button type="button" class="submit-btn" style="margin-top:14px; background:rgba(255,92,92,0.16); color:#ff9898; border:1px solid rgba(255,107,107,0.45);" onclick="logoutRole()">تسجيل خروج المدير</button>
+        </div>
+      `;
+
+      const tpl = document.getElementById('logoTemplate');
+      const logoMount = document.getElementById('adminDashboardLogoMount');
+      if (tpl && logoMount) {
+        const clone = tpl.content.cloneNode(true);
+        const svg = clone.querySelector('.emblem-svg');
+        const title = clone.querySelector('.brand-title');
+        if (svg) svg.classList.add('small-logo');
+        if (title) title.classList.add('small-title');
+        logoMount.appendChild(clone);
+      }
+    }
+
+    function activateAdminSession() {
+      isLoggedIn = true;
+      activeRole = 'admin';
+      clientUser = null;
+      techUser = null;
+      applyTechNavVisibility();
+      syncClientUiState();
+      renderOrders();
+      openPage('account', null);
+    }
+
+    function handleLoginSubmit() {
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const box = document.getElementById('loginStatusBox');
+      box.style.display = 'block';
+
+      if (!email || !pass) {
+        box.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة المرور.';
+        return;
+      }
+
+      if (email === PRECONFIGURED_ADMIN.email.toLowerCase()) {
+        if (pass !== PRECONFIGURED_ADMIN.password) {
+          box.textContent = 'كلمة مرور حساب المدير غير صحيحة.';
+          return;
+        }
+        box.textContent = 'تم تسجيل الدخول كمدير للنظام (' + PRECONFIGURED_ADMIN.name + ').';
+        activateAdminSession();
+        return;
+      }
+
+      const accounts = loadSavedAccounts();
+      const matched = accounts[email];
+      if (!matched) {
+        box.textContent = 'هذا البريد غير مسجل بعد — اضغط على "تسجيل حساب جديد" لإنشاء حساب عميل أو فني وحفظه.';
+        return;
+      }
+
+      if (matched.password !== pass) {
+        box.textContent = 'كلمة المرور غير صحيحة.';
+        return;
+      }
+
+      box.textContent = 'تم تسجيل الدخول بنجاح (' + matched.name + ').';
+      if (matched.role === 'client') {
+        activateClientSession(matched.name, email, matched.city || 'رفاعة');
+      } else if (matched.role === 'technician') {
+        activateTechSession(matched.name, matched.specialty || 'فني صيانة', matched.workArea || 'رفاعة', matched.skills || [], matched.professions || []);
+      }
+    }
+
+    function submitRegistration(roleType) {
+      const box = document.getElementById('registerStatusBox');
+      box.style.display = 'block';
+
+      if (roleType === 'client') {
+        const okName = validateQuadName(document.getElementById('clientFullName'), 'clientNameErr');
+        const okEmail = validateEmailField(document.getElementById('clientEmail'), 'clientEmailErr');
+        const okPass = validatePasswordField(document.getElementById('clientPassword'), 'clientPassErr');
+        const okConfirm = validateConfirmPassword('clientPassword', 'clientConfirmPassword', 'clientConfirmErr');
+        const okCity = validateCityField(document.getElementById('clientCity'), 'clientCityErr');
+        const agreed = document.getElementById('clientTerms').checked;
+
+        if (!okName || !okEmail || !okPass || !okConfirm || !okCity) {
+          box.textContent = 'يرجى تصحيح الحقول المحددة باللون الأحمر وفق القواعد المطلوبة.';
+          return;
+        }
+        if (!agreed) {
+          box.textContent = 'يرجى الموافقة على الشروط والأحكام أولاً.';
+          return;
+        }
+
+        const fullName = document.getElementById('clientFullName').value.trim().replace(/\s+/g, ' ');
+        const emailVal = document.getElementById('clientEmail').value.trim().toLowerCase();
+        const passVal = document.getElementById('clientPassword').value;
+        const cityVal = document.getElementById('clientCity').value.trim();
+
+        saveAccountToStorage(emailVal, {
+          role: 'client',
+          name: fullName,
+          email: emailVal,
+          password: passVal,
+          city: cityVal
+        });
+
+        box.textContent = 'تم إنشاء حساب العميل وحفظه بنجاح — جاري الدخول...';
+        setTimeout(() => {
+          activateClientSession(fullName, emailVal, cityVal);
+        }, 250);
+      } else {
+        const okName = validateQuadName(document.getElementById('techFullName'), 'techNameErr');
+        const okEmail = validateEmailField(document.getElementById('techEmail'), 'techEmailErr');
+        const okPass = validatePasswordField(document.getElementById('techPassword'), 'techPassErr');
+        const okConfirm = validateConfirmPassword('techPassword', 'techConfirmPassword', 'techConfirmErr');
+        const selectedProfs = Array.from(document.querySelectorAll('#technicianFormSection .multi-professions-grid input[type="checkbox"]:checked')).map(cb => cb.value);
+        const expYears = document.getElementById('techExpYears').value.trim();
+        const workArea = document.getElementById('techWorkArea').value.trim();
+        const rawSkills = document.getElementById('techSkillsInput').value.trim();
+        const bio = document.getElementById('techBio').value.trim();
+        const idUploaded = document.getElementById('idStatus').textContent.includes('تم إرفاق');
+        const agreed = document.getElementById('techTerms').checked;
+
+        const enteredSkills = rawSkills
+          .split(/[،,\n]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        if (!okName || !okEmail || !okPass || !okConfirm) {
+          box.textContent = 'يرجى تصحيح الاسم الرباعي أو البريد أو كلمة المرور وفق القواعد المطلوبة.';
+          return;
+        }
+        if (selectedProfs.length === 0) {
+          box.textContent = 'يرجى اختيار مهنة فنية واحدة على الأقل.';
+          return;
+        }
+        if (!expYears || !workArea) {
+          box.textContent = 'يرجى إكمال سنوات الخبرة ومنطقة العمل.';
+          return;
+        }
+        if (!agreed) {
+          box.textContent = 'يرجى الموافقة على الشروط والأحكام أولاً.';
+          return;
+        }
+
+        const fullName = document.getElementById('techFullName').value.trim().replace(/\s+/g, ' ');
+        const emailVal = document.getElementById('techEmail').value.trim().toLowerCase();
+        const passVal = document.getElementById('techPassword').value;
+        const specialtyLabel = 'فني ' + selectedProfs.join(' و');
+
+        saveAccountToStorage(emailVal, {
+          role: 'technician',
+          name: fullName,
+          email: emailVal,
+          password: passVal,
+          specialty: specialtyLabel,
+          professions: selectedProfs,
+          workArea: workArea,
+          skills: enteredSkills,
+          bio: bio,
+          experience: expYears + ' سنوات'
+        });
+
+        box.textContent = 'تم إنشاء حساب الفني وحفظه بنجاح — جاري الدخول...';
+        setTimeout(() => {
+          activateTechSession(fullName, specialtyLabel, workArea, enteredSkills, selectedProfs);
+        }, 250);
+      }
+    }
+
+    function toggleLangLabel() {
+      const el = document.getElementById('langText');
+      el.textContent = el.textContent === 'عربي / EN' ? 'EN / عربي' : 'عربي / EN';
+    }
+      let ordersData = [
+      {
+        id: 'OM-1042',
+        service: 'تكييف',
+        icon: '❄️',
+        status: 'قيد التنفيذ',
+        urgency: 'متوسط',
+        date: '2026-12-09',
+        time: '02:30 م',
+        location: 'رفاعة - السوق',
+        notes: 'تنظيف الوحدة الداخلية وفحص تسرب الفريون في مكيف الغرفة الرئيسية.',
+        technician: {
+          name: 'م. طارق الحسن',
+          specialty: 'فني تبريد وتكييف',
+          experience: '7 سنوات',
+          rating: 4.9,
+          completedJobs: 148,
+          workArea: 'رفاعة والقرى المجاورة',
+          bio: 'متخصص في صيانة وتركيب جميع أنواع المكيفات الاسبليت والشباك وفحص دوائر التبريد بدقة عالية.',
+          reviews: [
+            { author: 'سامي عثمان', stars: 5, text: 'عمل متقن والتزام تام بالموعد.' }
+          ]
+        }
+      },
+      {
+        id: 'OM-1038',
+        service: 'سباكة',
+        icon: '🔧',
+        status: 'في الطريق إليك',
+        urgency: 'طارئ جداً',
+        date: '2026-12-09',
+        time: '04:00 م',
+        location: 'رفاعة - الحي الشمالي',
+        notes: 'إصلاح تسرب مياه أسفل حوض المطبخ وتبديل المحبس الرئيسي.',
+        technician: {
+          name: 'عثمان الفكي',
+          specialty: 'فني سباكة وتمديدات',
+          experience: '9 سنوات',
+          rating: 4.8,
+          completedJobs: 215,
+          workArea: 'رفاعة - جميع الأحياء',
+          bio: 'خبرة واسعة في كشف وإصلاح تسربات المياه وتأسيس وصيانة شبكات السباكة الحديثة.',
+          reviews: [
+            { author: 'منى السر', stars: 5, text: 'سريع في الإنجاز ونظيف في العمل.' }
+          ]
+        }
+      },
+      {
+        id: 'OM-1029',
+        service: 'كهرباء',
+        icon: '⚡',
+        status: 'مكتمل',
+        urgency: 'عادي',
+        date: '2026-12-03',
+        time: '11:00 ص',
+        location: 'رفاعة - الحي الشرقي',
+        notes: 'تغيير قاطع الكهرباء الرئيسي وفحص توصيلات الطبلون.',
+        technician: {
+          name: 'خالد عبد الرحمن',
+          specialty: 'فني كهرباء منازل',
+          experience: '6 سنوات',
+          rating: 5.0,
+          completedJobs: 174,
+          workArea: 'رفاعة - الحي الشرقي والأوسط',
+          bio: 'فني كهرباء معتمد لصيانة الطبلونات والقواطع وتوزيع الأحمال الكهربائية بأعلى معايير الأمان.',
+          reviews: [
+            { author: 'عبد الله آدم', stars: 5, text: 'ممتاز جداً وشرح لي سبب العطل بكل أمانة.' }
+          ]
+        }
+      }
+    ];
+
+    let activeModalOrderId = null;
+    let selectedStarRating = 5;
+
+    function getStatusBadgeClass(status) {
+      if (status === 'مكتمل') return 'status-done';
+      if (status === 'قيد التنفيذ' || status === 'في الطريق إليك') return 'status-progress';
+      return 'status-pending';
+    }
+
+    function getTechAvatarSvg(name) {
+      return `
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="صورة الفني ${name}">
+          <defs>
+            <linearGradient id="techGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#262c3d"/>
+              <stop offset="100%" stop-color="#12151d"/>
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" fill="url(#techGrad)"/>
+          <circle cx="40" cy="30" r="14" fill="#d4af37" opacity="0.9"/>
+          <path d="M16 72 C16 55, 64 55, 64 72" fill="#d4af37" opacity="0.85"/>
+        </svg>
+      `;
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('ordersListContainer');
+      if (!container) return;
+
+      const isTech = Boolean(isLoggedIn && activeRole === 'technician');
+
+      if (!ordersData.length) {
+        container.innerHTML = '<div class="placeholder-box" style="margin:0;"><h3>لا توجد طلبات حالياً</h3><p>' + (isTech ? 'ستظهر هنا الطلبات الواردة إليك في منطقة عملك.' : 'ستظهر هنا جميع طلبات الصيانة الخاصة بك فور إرسالها.') + '</p></div>';
+        return;
+      }
+
+      if (isTech) {
+        container.innerHTML = ordersData.map(order => `
+          <div class="order-card">
+            <div class="order-top">
+              <span class="order-id">طلب وارد #${order.id} • ${order.date}</span>
+              <span class="order-status ${getStatusBadgeClass(order.status)}">${order.status}</span>
+            </div>
+
+            <div class="order-service-title">
+              ${order.icon} صيانة ${order.service}
+            </div>
+
+            <div class="order-details-box">
+              <div><strong>العميل:</strong> عميل مسجّل في المنصة</div>
+              <div><strong>موقع العميل:</strong> ${order.location}</div>
+              <div><strong>الموعد المطلوب:</strong> ${order.date} — ${order.time}</div>
+              <div><strong>تفاصيل المشكلة من العميل:</strong> ${order.notes}</div>
+            </div>
+
+            <div class="tech-job-actions">
+              <button type="button" class="tech-action-btn" onclick="updateOrderStatusByTech('${order.id}', 'في الطريق إليك')">🚗 في الطريق إليك</button>
+              <button type="button" class="tech-action-btn" onclick="updateOrderStatusByTech('${order.id}', 'قيد التنفيذ')">🛠️ قيد التنفيذ</button>
+              <button type="button" class="tech-action-btn done-btn" onclick="updateOrderStatusByTech('${order.id}', 'مكتمل')">✅ مكتمل</button>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
+      container.innerHTML = ordersData.map(order => `
+        <div class="order-card">
+          <div class="order-top">
+            <span class="order-id">رقم الطلب: #${order.id} • ${order.date}</span>
+            <span class="order-status ${getStatusBadgeClass(order.status)}">${order.status}</span>
+          </div>
+
+          <div class="order-service-title">
+            ${order.icon} صيانة ${order.service}
+          </div>
+
+          <div class="order-details-box">
+            <div><strong>الموقع:</strong> ${order.location}</div>
+            <div><strong>الموعد المطلوب:</strong> ${order.date} — ${order.time}</div>
+            <div><strong>التفاصيل المضافة عند الطلب:</strong> ${order.notes}</div>
+          </div>
+
+          <div class="assigned-tech-box" role="button" tabindex="0" onclick="openTechProfile('${order.id}')">
+            <div class="tech-main-row">
+              <div class="tech-avatar">
+                ${getTechAvatarSvg(order.technician.name)}
+              </div>
+              <div class="tech-info">
+                <span class="tech-role-label">الفني القادم لتنفيذ الطلب</span>
+                <span class="tech-name">${order.technician.name}</span>
+                <span class="tech-specialty">${order.technician.specialty} • ★ ${order.technician.rating}</span>
+              </div>
+            </div>
+            <span class="tech-profile-hint">ملف الفني وتقييمه</span>
+          </div>
+
+          <div class="order-card-footer">
+            ${adminApprovedServices.includes(order.service) ? `<button type="button" class="client-chat-btn" onclick="openClientTechChat('${order.id}')"><span>💬</span><span>محادثة الفني</span></button>` : ''}
+            <button type="button" class="order-delete-btn" onclick="deleteClientOrder('${order.id}')">
+              <span>🗑️</span>
+              <span>حذف الطلب</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteClientOrder(orderId) {
+      ordersData = ordersData.filter(o => o.id !== orderId);
+      renderOrders();
+    }
+
+    function openTechProfile(orderId) {
+      const order = ordersData.find(o => o.id === orderId);
+      if (!order) return;
+      activeModalOrderId = orderId;
+      selectedStarRating = 5;
+      renderTechModalContent(order);
+      document.getElementById('techProfileModal').classList.add('open');
+    }
+
+    function renderTechModalContent(order) {
+      const tech = order.technician;
+      const body = document.getElementById('techModalBody');
+      if (!body) return;
+
+      const starsHtml = [1, 2, 3, 4, 5].map(num => `
+        <button type="button" class="star-pick-btn ${num <= selectedStarRating ? 'active' : ''}" onclick="setStarRating(${num})">★</button>
+      `).join('');
+
+      const reviewsHtml = tech.reviews.map(rev => `
+        <div class="mini-review-item">
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <strong style="color:#fff;">${rev.author}</strong>
+            <span style="color:var(--gold-primary);">${'★'.repeat(rev.stars)}</span>
+          </div>
+          <div>${rev.text}</div>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="tech-modal-header">
+          <div class="tech-modal-avatar">
+            ${getTechAvatarSvg(tech.name)}
+          </div>
+          <div class="tech-modal-name">${tech.name}</div>
+          <div class="tech-modal-spec">${tech.specialty}</div>
+        </div>
+
+        <div class="tech-stats-row">
+          <div class="tech-stat-box">
+            <div class="tech-stat-val">★ ${tech.rating}</div>
+            <div class="tech-stat-lbl">التقييم العام</div>
+          </div>
+          <div class="tech-stat-box">
+            <div class="tech-stat-val">${tech.experience}</div>
+            <div class="tech-stat-lbl">الخبرة</div>
+          </div>
+          <div class="tech-stat-box">
+            <div class="tech-stat-val">${tech.completedJobs}</div>
+            <div class="tech-stat-lbl">طلب مكتمل</div>
+          </div>
+        </div>
+
+        <div class="tech-bio-box">
+          <div style="margin-bottom:4px;"><strong style="color:var(--gold-light);">منطقة العمل:</strong> ${tech.workArea}</div>
+          <div><strong style="color:var(--gold-light);">نبذة عن الفني:</strong> ${tech.bio}</div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label" style="text-align:center;">قيّم الفني واكتب تعليقك</label>
+          <div class="star-rating-picker" id="starPickerRow">${starsHtml}</div>
+          <textarea id="techCommentInput" class="form-textarea" placeholder="اكتب رأيك في أداء الفني وجودة الخدمة..."></textarea>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitTechReview()">إرسال التقييم والتعليق</button>
+        <div id="techReviewStatus" class="status-msg"></div>
+
+        <div class="tech-reviews-history">
+          <h5>آراء العملاء السابقين (${tech.reviews.length})</h5>
+          ${reviewsHtml}
+        </div>
+      `;
+    }
+
+    function setStarRating(num) {
+      selectedStarRating = num;
+      const buttons = document.querySelectorAll('#starPickerRow .star-pick-btn');
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle('active', idx < num);
+      });
+    }
+
+    function submitTechReview() {
+      const order = ordersData.find(o => o.id === activeModalOrderId);
+      if (!order) return;
+
+      const commentInput = document.getElementById('techCommentInput');
+      const commentText = commentInput ? commentInput.value.trim() : '';
+      const statusBox = document.getElementById('techReviewStatus');
+
+      if (!commentText) {
+        if (statusBox) {
+          statusBox.style.display = 'block';
+          statusBox.textContent = 'يرجى كتابة تعليق قبل إرسال التقييم.';
+        }
+        return;
+      }
+
+      order.technician.reviews.unshift({
+        author: 'أنت (العميل)',
+        stars: selectedStarRating,
+        text: commentText
+      });
+
+      const avg = order.technician.reviews.reduce((sum, r) => sum + r.stars, 0) / order.technician.reviews.length;
+      order.technician.rating = Number(avg.toFixed(1));
+
+      renderOrders();
+      renderTechModalContent(order);
+
+      const updatedStatusBox = document.getElementById('techReviewStatus');
+      if (updatedStatusBox) {
+        updatedStatusBox.style.display = 'block';
+        updatedStatusBox.textContent = 'شكراً لك! تم حفظ تقييمك (' + selectedStarRating + ' نجوم) وتعليقك للفني بنجاح.';
+      }
+    }
+
+    function closeTechModal() {
+      document.getElementById('techProfileModal').classList.remove('open');
+      activeModalOrderId = null;
+    }
+
+    function closeTechModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'techProfileModal') {
+        closeTechModal();
+      }
+    }
+
+    let clientUser = null;
+
+    const serviceIconsMap = {
+      'كهرباء': '⚡',
+      'سباكة': '🔧',
+      'نجارة': '🪚',
+      'تكييف': '❄️',
+      'دهان': '🎨',
+      'أجهزة منزلية': '🏠'
+    };
+
+    const defaultTechByService = {
+      'كهرباء': {
+        name: 'خالد عبد الرحمن',
+        specialty: 'فني كهرباء منازل',
+        experience: '6 سنوات',
+        rating: 5.0,
+        completedJobs: 174,
+        workArea: 'رفاعة - الحي الشرقي والأوسط',
+        bio: 'فني كهرباء معتمد لصيانة الطبلونات والقواطع وتوزيع الأحمال الكهربائية بأعلى معايير الأمان.',
+        reviews: [{ author: 'عبد الله آدم', stars: 5, text: 'ممتاز جداً وشرح لي سبب العطل بكل أمانة.' }]
+      },
+      'سباكة': {
+        name: 'عثمان الفكي',
+        specialty: 'فني سباكة وتمديدات',
+        experience: '9 سنوات',
+        rating: 4.8,
+        completedJobs: 215,
+        workArea: 'رفاعة - جميع الأحياء',
+        bio: 'خبرة واسعة في كشف وإصلاح تسربات المياه وتأسيس وصيانة شبكات السباكة الحديثة.',
+        reviews: [{ author: 'منى السر', stars: 5, text: 'سريع في الإنجاز ونظيف في العمل.' }]
+      },
+      'تكييف': {
+        name: 'م. طارق الحسن',
+        specialty: 'فني تبريد وتكييف',
+        experience: '7 سنوات',
+        rating: 4.9,
+        completedJobs: 148,
+        workArea: 'رفاعة والقرى المجاورة',
+        bio: 'متخصص في صيانة وتركيب جميع أنواع المكيفات الاسبليت والشباك وفحص دوائر التبريد بدقة عالية.',
+        reviews: [{ author: 'سامي عثمان', stars: 5, text: 'عمل متقن والتزام تام بالموعد.' }]
+      }
+    };
+
+    let activeRole = null; // 'client' | 'technician' | null
+    let techUser = null;
+
+    function getTechTaskCounts() {
+      let completed = 148;
+      let pending = 0;
+      let inProgress = 0;
+
+      ordersData.forEach(o => {
+        if (o.status === 'مكتمل') {
+          completed += 1;
+        } else if (o.status === 'قيد التنفيذ' || o.status === 'في الطريق إليك') {
+          inProgress += 1;
+        } else {
+          pending += 1;
+        }
+      });
+
+      return { completed, pending, inProgress };
+    }
+
+    function renderTechAccountDashboard() {
+      const mount = document.getElementById('techProfileDashboardMount');
+      if (!mount || !techUser) return;
+
+      const counts = getTechTaskCounts();
+      const starsCount = 100;
+      const fullStars = '★★★★★';
+      const professions = Array.isArray(techUser.professions) && techUser.professions.length
+        ? techUser.professions
+        : (techUser.specialty ? techUser.specialty.replace(/^فني\s*/, '').split(/\s+و/).filter(Boolean) : []);
+      const comments = techUser.comments || [
+        { author: 'سامي عثمان', stars: 5, text: 'عمل متقن والتزام تام بالموعد.' },
+        { author: 'إبراهيم حسن', stars: 5, text: 'تشخيص دقيق للعطل وتعامل راقٍ.' }
+      ];
+
+      const skillsHtml = professions.length
+        ? professions.map(prof => `<span class="tech-skill-chip">${prof}</span>`).join('')
+        : '<span style="font-size:0.78rem; color:var(--text-muted);">لم يتم تحديد مهن فنية بعد</span>';
+      const commentsHtml = comments.map(c => `
+        <div class="tech-comment-row">
+          <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+            <strong style="color:#fff;">${c.author}</strong>
+            <span style="color:var(--gold-primary);">${'★'.repeat(c.stars)}</span>
+          </div>
+          <div>${c.text}</div>
+        </div>
+      `).join('');
+
+      mount.innerHTML = `
+        <div class="tech-dashboard-card">
+          <div class="tech-center-header">
+            <div class="tech-center-avatar">
+              ${getTechAvatarSvg(techUser.name)}
+            </div>
+            <div class="tech-center-name">${techUser.name}</div>
+            <div class="tech-center-stars">★ <span style="font-size:1.05rem; font-weight:800;">${starsCount}</span> نجمة • ${fullStars}</div>
+          </div>
+
+          <div class="tech-tasks-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="tech-task-stat">
+              <div class="tech-task-num">${counts.completed}</div>
+              <div class="tech-task-label">مهام منجزة</div>
+            </div>
+            <div class="tech-task-stat">
+              <div class="tech-task-num">${counts.pending}</div>
+              <div class="tech-task-label">مهام معلقة</div>
+            </div>
+            <div class="tech-task-stat">
+              <div class="tech-task-num">${counts.inProgress}</div>
+              <div class="tech-task-label">قيد التنفيذ</div>
+            </div>
+            <div class="tech-task-stat">
+              <div class="tech-task-num">★ ${starsCount}</div>
+              <div class="tech-task-label">عدد النجوم (قيمة عددية)</div>
+            </div>
+          </div>
+
+          <div class="tech-section-block">
+            <div class="tech-section-heading">🛠️ المهن الفنية</div>
+            <div class="tech-skills-tags">${skillsHtml}</div>
+          </div>
+
+          <div class="tech-section-block">
+            <div class="tech-section-heading">💬 التعليقات (${comments.length})</div>
+            ${commentsHtml}
+          </div>
+
+          <button type="button" class="submit-btn" style="margin-top:8px; background:rgba(255,92,92,0.16); color:#ff9898; border:1px solid rgba(255,107,107,0.45);" onclick="logoutRole()">تسجيل خروج الفني</button>
+        </div>
+      `;
+    }
+
+    function applyTechNavVisibility() {
+      const isTech = Boolean(isLoggedIn && activeRole === 'technician');
+      const isAdmin = Boolean(isLoggedIn && activeRole === 'admin');
+      const servicesNavBtn = document.querySelector('.nav-item[data-target="services"]');
+      const ordersNavBtn = document.querySelector('.nav-item[data-target="orders"]');
+      const servicesPage = document.getElementById('page-services');
+      const ordersPage = document.getElementById('page-orders');
+
+      if (servicesNavBtn) {
+        servicesNavBtn.style.display = (isTech || isAdmin) ? 'none' : 'flex';
+      }
+      if (ordersNavBtn) {
+        ordersNavBtn.style.display = isAdmin ? 'none' : 'flex';
+      }
+      if (isTech && servicesPage && servicesPage.classList.contains('active-page')) {
+        renderPageView('account', null);
+      }
+      if (isAdmin && ((servicesPage && servicesPage.classList.contains('active-page')) || (ordersPage && ordersPage.classList.contains('active-page')))) {
+        renderPageView('account', null);
+      }
+    }
+
+    function activateTechSession(name, specialty, workArea, skillsList = [], professionsList = []) {
+      isLoggedIn = true;
+      activeRole = 'technician';
+      clientUser = null;
+      const derivedProfs = Array.isArray(professionsList) && professionsList.length
+        ? professionsList
+        : (specialty ? specialty.replace(/^فني\s*/, '').split(/\s+و/).filter(Boolean) : []);
+      techUser = {
+        name,
+        specialty,
+        workArea,
+        professions: derivedProfs,
+        skills: Array.isArray(skillsList) ? skillsList : [],
+        comments: [
+          { author: 'سامي عثمان', stars: 5, text: 'عمل متقن والتزام تام بالموعد.' },
+          { author: 'إبراهيم حسن', stars: 5, text: 'تشخيص دقيق للعطل وتعامل راقٍ.' }
+        ]
+      };
+      applyTechNavVisibility();
+      syncClientUiState();
+      renderOrders();
+      openPage('account', null);
+    }
+
+    function logoutRole() {
+      isLoggedIn = false;
+      activeRole = null;
+      clientUser = null;
+      techUser = null;
+      applyTechNavVisibility();
+      syncClientUiState();
+      renderOrders();
+      openPage('account', 'login');
+    }
+
+    function openOwnTechProfilePreview() {
+      openPage('account', null);
+    }
+
+    function updateOrderStatusByTech(orderId, newStatus) {
+      const target = ordersData.find(o => o.id === orderId);
+      if (!target) return;
+      target.status = newStatus;
+      renderOrders();
+      if (activeRole === 'technician') {
+        renderTechAccountDashboard();
+      }
+    }
+
+    function syncClientUiState() {
+      applyTechNavVisibility();
+      const clientBadge = document.getElementById('clientModeBadge');
+      const techBadge = document.getElementById('techModeBadge');
+      const adminBadge = document.getElementById('adminModeBadge');
+      const topLoginBtn = document.getElementById('topLoginBtn');
+      const clientLoggedInView = document.getElementById('clientLoggedInView');
+      const techLoggedInView = document.getElementById('techLoggedInView');
+      const adminLoggedInView = document.getElementById('adminLoggedInView');
+      const loginView = document.getElementById('loginView');
+
+      const isClient = Boolean(isLoggedIn && activeRole === 'client' && clientUser);
+      const isTech = Boolean(isLoggedIn && activeRole === 'technician' && techUser);
+      const isAdmin = Boolean(isLoggedIn && activeRole === 'admin');
+
+      if (clientBadge) clientBadge.classList.toggle('visible', isClient);
+      if (techBadge) techBadge.classList.toggle('visible', isTech);
+      if (adminBadge) adminBadge.classList.toggle('visible', isAdmin);
+
+      updateAddReviewButtonVisibility();
+      if (topLoginBtn) {
+        if (isClient || isTech || isAdmin) {
+          topLoginBtn.style.display = 'none';
+        } else {
+          topLoginBtn.style.display = currentState.page === 'home' ? 'inline-flex' : 'none';
+        }
+      }
+
+      if (currentState.page === 'account') {
+        const registerVisible = document.getElementById('registerView').style.display === 'block';
+        if (!registerVisible) {
+          if (isAdmin) {
+            if (adminLoggedInView) adminLoggedInView.style.display = 'block';
+            if (clientLoggedInView) clientLoggedInView.style.display = 'none';
+            if (techLoggedInView) techLoggedInView.style.display = 'none';
+            if (loginView) loginView.style.display = 'none';
+            renderAdminDashboard();
+          } else if (isClient) {
+            if (clientLoggedInView) clientLoggedInView.style.display = 'block';
+            if (adminLoggedInView) adminLoggedInView.style.display = 'none';
+            if (techLoggedInView) techLoggedInView.style.display = 'none';
+            if (loginView) loginView.style.display = 'none';
+            document.getElementById('clientSessionName').textContent = clientUser.name;
+            document.getElementById('clientSessionEmail').textContent = clientUser.email;
+            document.getElementById('clientSessionCity').textContent = 'المدينة: ' + clientUser.city;
+          } else if (isTech) {
+            if (techLoggedInView) techLoggedInView.style.display = 'block';
+            if (adminLoggedInView) adminLoggedInView.style.display = 'none';
+            if (clientLoggedInView) clientLoggedInView.style.display = 'none';
+            if (loginView) loginView.style.display = 'none';
+            renderTechAccountDashboard();
+          } else {
+            if (adminLoggedInView) adminLoggedInView.style.display = 'none';
+            if (clientLoggedInView) clientLoggedInView.style.display = 'none';
+            if (techLoggedInView) techLoggedInView.style.display = 'none';
+            if (loginView) loginView.style.display = 'block';
+          }
+        }
+      }
+    }
+
+    function activateClientSession(name, email, city) {
+      isLoggedIn = true;
+      activeRole = 'client';
+      techUser = null;
+      clientUser = { name, email, city };
+      syncClientUiState();
+      if (chosenService) {
+        openBookServiceModal(chosenService);
+      } else {
+        openPage('account', 'login');
+      }
+    }
+
+    function logoutClient() {
+      isLoggedIn = false;
+      clientUser = null;
+      syncClientUiState();
+      openPage('account', 'login');
+    }
+
+    const origRenderPageView = renderPageView;
+    renderPageView = function(pageName, accountSubView = null) {
+      origRenderPageView(pageName, accountSubView);
+      syncClientUiState();
+    };
+
+    const origHandleServiceClick = handleServiceClick;
+    handleServiceClick = function(serviceName) {
+      chosenService = serviceName;
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.classList.toggle('selected', card.innerText.includes(serviceName));
+      });
+
+      if (isLoggedIn && activeRole === 'client' && clientUser) {
+        openBookServiceModal(serviceName);
+      } else {
+        origHandleServiceClick(serviceName);
+      }
+    };
+
+    let bookingAttachedPhotos = [];
+
+    (function initBookingDateDropdowns() {
+      const daySel = document.getElementById('bookDaySelect');
+      const monthSel = document.getElementById('bookMonthSelect');
+      const yearSel = document.getElementById('bookYearSelect');
+      if (!daySel || !monthSel || !yearSel) return;
+
+      const monthsAr = [
+        'يناير (1)', 'فبراير (2)', 'مارس (3)', 'أبريل (4)',
+        'مايو (5)', 'يونيو (6)', 'يوليو (7)', 'أغسطس (8)',
+        'سبتمبر (9)', 'أكتوبر (10)', 'نوفمبر (11)', 'ديسمبر (12)'
+      ];
+
+      daySel.innerHTML = '';
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d).padStart(2, '0');
+        opt.textContent = d;
+        if (d === 9) opt.selected = true;
+        daySel.appendChild(opt);
+      }
+
+      monthSel.innerHTML = '';
+      monthsAr.forEach((label, idx) => {
+        const mNum = String(idx + 1).padStart(2, '0');
+        const opt = document.createElement('option');
+        opt.value = mNum;
+        opt.textContent = label;
+        if (idx === 11) opt.selected = true;
+        monthSel.appendChild(opt);
+      });
+
+      yearSel.innerHTML = '';
+      [2026, 2027, 2028].forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = y;
+        if (y === 2026) opt.selected = true;
+        yearSel.appendChild(opt);
+      });
+    })();
+
+    function handleBookingPhotosSelection(event) {
+      const files = Array.from(event.target.files || []);
+      const statusEl = document.getElementById('bookPhotosStatus');
+      const previewEl = document.getElementById('bookPhotosPreview');
+      if (!files.length) return;
+
+      bookingAttachedPhotos = files.map(f => f.name);
+      if (statusEl) {
+        statusEl.textContent = 'تم إرفاق (' + files.length + ') صورة: ' + bookingAttachedPhotos.join('، ');
+      }
+      if (previewEl) {
+        previewEl.innerHTML = '';
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.alt = file.name;
+            img.className = 'booking-photo-thumb';
+            previewEl.appendChild(img);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    }
+
+    function openBookServiceModal(serviceName) {
+      document.getElementById('bookModalTitle').textContent = (serviceIconsMap[serviceName] || '🛠️') + ' طلب خدمة ' + serviceName;
+      document.getElementById('bookCityInput').value = (clientUser && clientUser.city ? clientUser.city : 'رفاعة');
+      document.getElementById('bookVillageInput').value = '';
+      document.getElementById('bookDistrictInput').value = '';
+      document.getElementById('bookNotesInput').value = '';
+      bookingAttachedPhotos = [];
+      const photosStatus = document.getElementById('bookPhotosStatus');
+      const photosPreview = document.getElementById('bookPhotosPreview');
+      if (photosStatus) photosStatus.textContent = 'لم يتم إرفاق صور (اختياري)';
+      if (photosPreview) photosPreview.innerHTML = '';
+      const statusBox = document.getElementById('bookRequestStatus');
+      if (statusBox) statusBox.style.display = 'none';
+      document.getElementById('clientBookServiceModal').classList.add('open');
+    }
+
+    function closeBookModal() {
+      document.getElementById('clientBookServiceModal').classList.remove('open');
+    }
+
+    function closeBookModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'clientBookServiceModal') {
+        closeBookModal();
+      }
+    }
+
+    function submitClientServiceRequest() {
+      const city = document.getElementById('bookCityInput').value.trim();
+      const village = document.getElementById('bookVillageInput').value.trim();
+      const district = document.getElementById('bookDistrictInput').value.trim();
+      const day = document.getElementById('bookDaySelect').value;
+      const month = document.getElementById('bookMonthSelect').value;
+      const year = document.getElementById('bookYearSelect').value;
+      const urgency = (document.getElementById('bookUrgencySelect') ? document.getElementById('bookUrgencySelect').value : 'عادي');
+      const notes = document.getElementById('bookNotesInput').value.trim();
+      const statusBox = document.getElementById('bookRequestStatus');
+
+      if (!city || !district) {
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'يرجى إدخال المدينة والحي لتحديد موقع العميل.';
+        return;
+      }
+
+      const srv = chosenService || 'صيانة عامة';
+      const techTemplate = defaultTechByService[srv] || defaultTechByService['كهرباء'];
+      const newOrderId = 'OM-' + Math.floor(1050 + Math.random() * 8900);
+
+      const locationParts = ['المدينة: ' + city];
+      if (village) {
+        locationParts.push('القرية: ' + village);
+      }
+      locationParts.push('الحي: ' + district);
+      const fullLocation = locationParts.join(' • ');
+
+      const arrivalDateStr = year + '-' + month + '-' + day;
+      const notesWithPhotos = (notes || 'لم يضف العميل تفاصيل نصية للمشكلة') +
+        (bookingAttachedPhotos.length ? ' | صور مرفقة: ' + bookingAttachedPhotos.join('، ') : '');
+
+      ordersData.unshift({
+        id: newOrderId,
+        service: srv,
+        icon: serviceIconsMap[srv] || '🛠️',
+        status: 'قيد الانتظار',
+        urgency: urgency,
+        date: arrivalDateStr,
+        time: 'موعد الوصول: ' + day + '/' + month + '/' + year,
+        location: fullLocation,
+        notes: notesWithPhotos,
+        technician: { ...techTemplate, reviews: [...techTemplate.reviews] }
+      });
+
+      renderOrders();
+      closeBookModal();
+      const wasApproved = adminApprovedServices.includes(srv);
+      chosenService = null;
+      openPage('orders');
+      if (wasApproved) {
+        openClientTechChat(newOrderId);
+      }
+    }
+
+    renderHomeReviews();
+    renderOrders();
+    syncClientUiState();
+  </script>
+</body>
+</html>
