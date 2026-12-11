@@ -2113,7 +2113,7 @@
 
             <div id="loginStatusBox" class="status-msg"></div>
 
-            <div class="saved-accounts-note">
+            <div class="saved-accounts-note" id="demoCredsNote">
               <strong>💾 حفظ الحسابات وحساب المدير المعدّ مسبقاً:</strong><br/>
               • بريد المدير المعدّ مسبقاً: <span class="demo-cred-code">admin@gmail.com</span><br/>
               • كلمة مرور المدير: <span class="demo-cred-code">Admin@123</span><br/>
@@ -2524,16 +2524,30 @@
     let currentState = { page: 'home', subView: null };
     let historyStack = [];
 
+    let logoCloneCounter = 0;
+    function cloneLogo() {
+      const tpl = document.getElementById('logoTemplate');
+      const clone = tpl.content.cloneNode(true);
+      const uid = 'goldGrad' + (++logoCloneCounter);
+      clone.querySelectorAll('[id]').forEach(el => { if (el.id === 'goldGrad') el.id = uid; });
+      clone.querySelectorAll('*').forEach(el => {
+        ['fill', 'stroke'].forEach(a => {
+          if (el.getAttribute(a) === 'url(#goldGrad)') el.setAttribute(a, 'url(#' + uid + ')');
+        });
+      });
+      return clone;
+    }
+
     (function mountLogos() {
       const tpl = document.getElementById('logoTemplate');
       const homeMount = document.getElementById('homeLogoMount');
       const loginMount = document.getElementById('loginLogoMount');
 
       if (tpl && homeMount) {
-        homeMount.appendChild(tpl.content.cloneNode(true));
+        homeMount.appendChild(cloneLogo());
       }
       if (tpl && loginMount) {
-        const clone = tpl.content.cloneNode(true);
+        const clone = cloneLogo();
         const svg = clone.querySelector('.emblem-svg');
         const title = clone.querySelector('.brand-title');
         if (svg) svg.classList.add('small-logo');
@@ -2806,12 +2820,12 @@
         <div class="review-card">
           <div class="review-top">
             <div class="reviewer-info">
-              <span class="reviewer-name">${rev.author}</span>
+              <span class="reviewer-name">${esc(rev.author)}</span>
               <span class="stars">${'★'.repeat(Number(rev.stars) || 5)}</span>
             </div>
             <span class="service-badge">${rev.service}</span>
           </div>
-          <p class="review-text">${rev.text}</p>
+          <p class="review-text">${esc(rev.text)}</p>
         </div>
       `).join('');
 
@@ -2885,6 +2899,19 @@
       closeAddReviewModal();
     }
 
+
+    // وضع التجربة: true = حساب المدير التجريبي يعمل ويظهر في شاشة الدخول.
+    // قبل الرفع لـ Firebase غيّره إلى false (ثم احذف PRECONFIGURED_ADMIN).
+    const DEMO_MODE = true;
+    // إظهار بيانات المدير التجريبي في شاشة الدخول (أوقفناه لأن الموقع منشور علناً)
+    const SHOW_DEMO_CREDS = false;
+
+    // تنظيف أي نص يكتبه مستخدم قبل عرضه داخل innerHTML (حماية من حقن الأكواد)
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
     const PRECONFIGURED_ADMIN = {
       role: 'admin',
@@ -2967,17 +2994,17 @@
       const msgsHtml = msgs.length ? msgs.map(m => `
         <div class="chat-msg-row ${m.role === 'technician' ? 'from-tech' : 'from-client'}">
           <div class="chat-msg-meta">
-            <span>${m.sender}</span>
+            <span>${esc(m.sender)}</span>
             <span>${m.time}</span>
           </div>
-          <div>${m.text}</div>
+          <div>${esc(m.text)}</div>
         </div>
       `).join('') : '<div style="text-align:center; color:var(--text-muted); font-size:0.78rem; padding:12px;">ابدأ المحادثة الآن مع الفني لتنسيق تفاصيل العمل.</div>';
 
       body.innerHTML = `
         <div class="tech-modal-header" style="margin-bottom:10px;">
           <div class="tech-modal-avatar">${getTechAvatarSvg(techName)}</div>
-          <div class="tech-modal-name">💬 محادثة مع ${techName}</div>
+          <div class="tech-modal-name">💬 محادثة مع ${esc(techName)}</div>
           <div class="tech-modal-spec">${techSpec} • ${serviceTitle}</div>
         </div>
 
@@ -3222,7 +3249,7 @@
       adminUserReviews[key].unshift({
         stars: adminModalSelectedStars,
         note: noteText || 'تقييم إداري معتمد من مدير النظام',
-        date: '2026-12-11'
+        date: new Date().toISOString().slice(0, 10)
       });
 
       const avg = Number((adminUserReviews[key].reduce((s, r) => s + r.stars, 0) / adminUserReviews[key].length).toFixed(1));
@@ -3346,7 +3373,7 @@
             </div>
           </div>
           <div class="tech-bio-box">
-            <div><strong style="color:var(--gold-light);">المدينة / الموقع:</strong> ${userObj.city}</div>
+            <div><strong style="color:var(--gold-light);">المدينة / الموقع:</strong> ${esc(userObj.city)}</div>
             <div><strong style="color:var(--gold-light);">البريد الإلكتروني:</strong> ${userObj.email}</div>
           </div>
         `;
@@ -3357,7 +3384,7 @@
             <strong style="color:var(--gold-light);">تقييم المدير (${ev.date})</strong>
             <span style="color:var(--gold-primary);">${'★'.repeat(ev.stars)}</span>
           </div>
-          <div>${ev.note}</div>
+          <div>${esc(ev.note)}</div>
         </div>
       `).join('') : '';
 
@@ -3367,8 +3394,8 @@
           <div class="admin-msg-list">
             ${msgs.map(m => `
               <div class="admin-msg-bubble">
-                <div class="admin-msg-meta"><span>${m.sender}</span><span>${m.time}</span></div>
-                <div>${m.text}</div>
+                <div class="admin-msg-meta"><span>${esc(m.sender)}</span><span>${m.time}</span></div>
+                <div>${esc(m.text)}</div>
               </div>
             `).join('')}
           </div>
@@ -3378,7 +3405,7 @@
       body.innerHTML = `
         <div class="tech-modal-header">
           <div class="tech-modal-avatar">${avatarHtml}</div>
-          <div class="tech-modal-name">${userObj.name}</div>
+          <div class="tech-modal-name">${esc(userObj.name)}</div>
           <div class="tech-modal-spec">${role === 'technician' ? 'ملف الفني الشخصي' : 'ملف العميل الشخصي'}</div>
         </div>
 
@@ -3392,7 +3419,7 @@
         </div>
 
         <div class="form-group" style="margin-top:12px; border-top:1px solid rgba(212,175,55,0.22); padding-top:10px;">
-          <label class="form-label">✉️ إرسال رسالة مباشرة إلى ${userObj.name}</label>
+          <label class="form-label">✉️ إرسال رسالة مباشرة إلى ${esc(userObj.name)}</label>
           <textarea id="adminDirectMessageInput" class="form-textarea" style="min-height:64px;" placeholder="اكتب رسالتك الإدارية أو التنبيه هنا..."></textarea>
           <button type="button" class="submit-btn" style="margin-top:8px;" onclick="sendAdminDirectMessage()">إرسال الرسالة</button>
         </div>
@@ -3487,7 +3514,7 @@
         return `
           <div class="service-card" onclick="handleServiceClick('${safeName}')">
             <span class="service-icon">${srv.icon || '🛠️'}</span>
-            <div class="service-name">${srv.name}</div>
+            <div class="service-name">${esc(srv.name)}</div>
           </div>
         `;
       }).join('');
@@ -3612,7 +3639,7 @@
         return `
           <div class="admin-item-card">
             <div class="admin-item-top">
-              <span class="admin-item-title admin-clickable-name" onclick="openAdminUserProfile('technician', '${t.email}')">${t.name}</span>
+              <span class="admin-item-title admin-clickable-name" onclick="openAdminUserProfile('technician', '${t.email}')">${esc(t.name)}</span>
               <span class="admin-pill-status ${statusCls}">${t.activityStatus}</span>
             </div>
             <div class="admin-item-meta">
@@ -3630,11 +3657,11 @@
       const clientsSectionHtml = clients.length ? clients.map(c => `
         <div class="admin-item-card">
           <div class="admin-item-top">
-            <span class="admin-item-title admin-clickable-name" onclick="openAdminUserProfile('client', '${c.email}')">${c.name}</span>
+            <span class="admin-item-title admin-clickable-name" onclick="openAdminUserProfile('client', '${c.email}')">${esc(c.name)}</span>
             <span class="admin-pill-status approved">${c.status}</span>
           </div>
           <div class="admin-item-meta">
-            <strong>المدينة:</strong> ${c.city} • <strong>التقييم:</strong> ★ ${c.rating} • <strong>الطلبات:</strong> ${c.ordersCount}
+            <strong>المدينة:</strong> ${esc(c.city)} • <strong>التقييم:</strong> ★ ${c.rating} • <strong>الطلبات:</strong> ${c.ordersCount}
           </div>
           <div class="admin-actions-row">
             <button type="button" class="admin-mini-btn" onclick="openAdminUserProfile('client', '${c.email}')">👤 الملف الشخصي والتقييم والرسالة</button>
@@ -3668,7 +3695,7 @@
             <div class="admin-service-toggle-row">
               <div>
                 <div style="font-size:0.88rem; font-weight:800; color:#fff;">
-                  ${srv.icon} ${srv.name}
+                  ${srv.icon} ${esc(srv.name)}
                   <span class="admin-service-count-badge">عدد الطلبات: ${srv.requestCount}</span>
                   ${adminApprovedServices.includes(srv.name) ? '<span class="admin-approved-badge">✓ مقبولة</span>' : '<span class="admin-pill-status">بانتظار القبول</span>'}
                 </div>
@@ -3704,7 +3731,7 @@
         const urgencyLabel = order.urgency || 'عادي';
         const optionsHtml = availableTechsForAssign.map(t => {
           const selectedAttr = t.name === currentAssignedName ? 'selected' : '';
-          return `<option value="${t.name}" ${selectedAttr}>${t.name} (${t.specialty} • ${t.activityStatus})</option>`;
+          return `<option value="${esc(t.name)}" ${selectedAttr}>${esc(t.name)} (${t.specialty} • ${t.activityStatus})</option>`;
         }).join('');
 
         return `
@@ -3785,7 +3812,7 @@
       const tpl = document.getElementById('logoTemplate');
       const logoMount = document.getElementById('adminDashboardLogoMount');
       if (tpl && logoMount) {
-        const clone = tpl.content.cloneNode(true);
+        const clone = cloneLogo();
         const svg = clone.querySelector('.emblem-svg');
         const title = clone.querySelector('.brand-title');
         if (svg) svg.classList.add('small-logo');
@@ -3816,7 +3843,7 @@
         return;
       }
 
-      if (email === PRECONFIGURED_ADMIN.email.toLowerCase()) {
+      if (DEMO_MODE && email === PRECONFIGURED_ADMIN.email.toLowerCase()) {
         if (pass !== PRECONFIGURED_ADMIN.password) {
           box.textContent = 'كلمة مرور حساب المدير غير صحيحة.';
           return;
@@ -4020,6 +4047,13 @@
       }
     ];
 
+    // حفظ الطلبات محلياً للتجربة (يُستبدل بـ Firestore لاحقاً)
+    const ORDERS_STORAGE_KEY = 'omnifix_orders_v1';
+    try {
+      const savedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || 'null');
+      if (Array.isArray(savedOrders) && savedOrders.length) ordersData = savedOrders;
+    } catch (e) {}
+
     let activeModalOrderId = null;
     let selectedStarRating = 5;
 
@@ -4046,6 +4080,7 @@
     }
 
     function renderOrders() {
+      try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersData)); } catch (e) {}
       const container = document.getElementById('ordersListContainer');
       if (!container) return;
 
@@ -4109,7 +4144,7 @@
               </div>
               <div class="tech-info">
                 <span class="tech-role-label">الفني القادم لتنفيذ الطلب</span>
-                <span class="tech-name">${order.technician.name}</span>
+                <span class="tech-name">${esc(order.technician.name)}</span>
                 <span class="tech-specialty">${order.technician.specialty} • ★ ${order.technician.rating}</span>
               </div>
             </div>
@@ -4153,10 +4188,10 @@
       const reviewsHtml = tech.reviews.map(rev => `
         <div class="mini-review-item">
           <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-            <strong style="color:#fff;">${rev.author}</strong>
+            <strong style="color:#fff;">${esc(rev.author)}</strong>
             <span style="color:var(--gold-primary);">${'★'.repeat(rev.stars)}</span>
           </div>
-          <div>${rev.text}</div>
+          <div>${esc(rev.text)}</div>
         </div>
       `).join('');
 
@@ -4165,7 +4200,7 @@
           <div class="tech-modal-avatar">
             ${getTechAvatarSvg(tech.name)}
           </div>
-          <div class="tech-modal-name">${tech.name}</div>
+          <div class="tech-modal-name">${esc(tech.name)}</div>
           <div class="tech-modal-spec">${tech.specialty}</div>
         </div>
 
@@ -4186,7 +4221,7 @@
 
         <div class="tech-bio-box">
           <div style="margin-bottom:4px;"><strong style="color:var(--gold-light);">منطقة العمل:</strong> ${tech.workArea}</div>
-          <div><strong style="color:var(--gold-light);">نبذة عن الفني:</strong> ${tech.bio}</div>
+          <div><strong style="color:var(--gold-light);">نبذة عن الفني:</strong> ${esc(tech.bio)}</div>
         </div>
 
         <div class="form-group" style="margin-bottom:8px;">
@@ -4345,10 +4380,10 @@
       const commentsHtml = comments.map(c => `
         <div class="tech-comment-row">
           <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
-            <strong style="color:#fff;">${c.author}</strong>
+            <strong style="color:#fff;">${esc(c.author)}</strong>
             <span style="color:var(--gold-primary);">${'★'.repeat(c.stars)}</span>
           </div>
-          <div>${c.text}</div>
+          <div>${esc(c.text)}</div>
         </div>
       `).join('');
 
@@ -4358,7 +4393,7 @@
             <div class="tech-center-avatar">
               ${getTechAvatarSvg(techUser.name)}
             </div>
-            <div class="tech-center-name">${techUser.name}</div>
+            <div class="tech-center-name">${esc(techUser.name)}</div>
             <div class="tech-center-stars">★ <span style="font-size:1.05rem; font-weight:800;">${starsCount}</span> نجمة • ${fullStars}</div>
           </div>
 
@@ -4408,7 +4443,10 @@
         servicesNavBtn.style.display = (isTech || isAdmin) ? 'none' : 'flex';
       }
       if (ordersNavBtn) {
-        ordersNavBtn.style.display = isAdmin ? 'none' : 'flex';
+        ordersNavBtn.style.display = (isAdmin || !isLoggedIn) ? 'none' : 'flex';
+      }
+      if (!isLoggedIn && ordersPage && ordersPage.classList.contains('active-page')) {
+        renderPageView('account', null);
       }
       if (isTech && servicesPage && servicesPage.classList.contains('active-page')) {
         renderPageView('account', null);
@@ -4583,11 +4621,12 @@
       ];
 
       daySel.innerHTML = '';
+      const now = new Date();
       for (let d = 1; d <= 31; d++) {
         const opt = document.createElement('option');
         opt.value = String(d).padStart(2, '0');
         opt.textContent = d;
-        if (d === 9) opt.selected = true;
+        if (d === now.getDate()) opt.selected = true;
         daySel.appendChild(opt);
       }
 
@@ -4597,16 +4636,16 @@
         const opt = document.createElement('option');
         opt.value = mNum;
         opt.textContent = label;
-        if (idx === 11) opt.selected = true;
+        if (idx === now.getMonth()) opt.selected = true;
         monthSel.appendChild(opt);
       });
 
       yearSel.innerHTML = '';
-      [2026, 2027, 2028].forEach(y => {
+      [now.getFullYear(), now.getFullYear() + 1, now.getFullYear() + 2].forEach(y => {
         const opt = document.createElement('option');
         opt.value = String(y);
         opt.textContent = y;
-        if (y === 2026) opt.selected = true;
+        if (y === now.getFullYear()) opt.selected = true;
         yearSel.appendChild(opt);
       });
     })();
@@ -4682,7 +4721,9 @@
 
       const srv = chosenService || 'صيانة عامة';
       const techTemplate = defaultTechByService[srv] || defaultTechByService['كهرباء'];
-      const newOrderId = 'OM-' + Math.floor(1050 + Math.random() * 8900);
+      let newOrderId;
+      do { newOrderId = 'OM-' + Math.floor(1050 + Math.random() * 8900); }
+      while (ordersData.some(o => o.id === newOrderId));
 
       const locationParts = ['المدينة: ' + city];
       if (village) {
@@ -4717,6 +4758,11 @@
         openClientTechChat(newOrderId);
       }
     }
+
+    (function hideDemoNoteIfNeeded() {
+      const n = document.getElementById('demoCredsNote');
+      if (n && !(DEMO_MODE && SHOW_DEMO_CREDS)) n.style.display = 'none';
+    })();
 
     renderHomeReviews();
     renderOrders();
